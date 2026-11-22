@@ -61,9 +61,9 @@ export default function App() {
   useEffect(() => {
     const routeMetadata = {
       '/': {
-        title: 'DANIAL® — Creative Developer',
+        title: 'DANIAL® — Creative Developer & AI Engineer',
         canonical: 'https://danial-portfolio-v2.vercel.app/',
-        ogTitle: 'DANIAL® — Creative Developer & 3D Interactive Portfolio',
+        ogTitle: 'DANIAL® — Creative Developer & AI Engineer',
       },
       '/about': {
         title: 'About — DANIAL®',

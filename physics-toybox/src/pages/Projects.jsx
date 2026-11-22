@@ -195,6 +195,23 @@ export default function Projects() {
                   className="mt-3.5 text-xs sm:text-sm md:text-base leading-relaxed text-brand-lilac/85"
                 />
 
+                {/* Direct Live URL Badge when available */}
+                {project.liveUrl && (
+                  <div className="mt-2.5">
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-400 hover:text-emerald-300 transition-colors bg-emerald-950/40 border border-emerald-500/25 px-2.5 py-1 rounded-full"
+                    >
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <span>Live Platform: {project.liveUrl.replace(/^https?:\/\//, '')}</span>
+                      <ArrowUpRight size={11} />
+                    </a>
+                  </div>
+                )}
+
                 {/* Key Capabilities List */}
                 <div className="mt-6 space-y-2 border-t border-brand-purple/15 pt-5">
                   <span className="block font-mono text-[10px] uppercase tracking-wider text-brand-purple font-semibold">

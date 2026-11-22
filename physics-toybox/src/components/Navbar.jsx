@@ -19,8 +19,7 @@ import MagneticButton from '../animations/MagneticButton.jsx'
  * - Responsive Mobile Drawer:
  *   Smooth slide-in drawer for screens < 768px, ensuring accessible navigation
  *   on smartphones and tablets with automatic closure on URL change.
- * - Magnetic CTA Button:
- *   Interactive contact trigger with cursor pull physics.
+ * - Minimum 44x44px Touch Targets for WCAG 2.1 compliance.
  */
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
@@ -41,13 +40,27 @@ export default function Navbar() {
     window.scrollTo(0, 0)
   }, [location.pathname])
 
+  // Automatically close mobile menu if viewport resized to tablet/desktop
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 768 && isOpen) {
+        setIsOpen(false)
+      }
+    }
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [isOpen])
+
   // Prevent background scrolling when mobile menu is open
   useEffect(() => {
     if (isOpen) {
-      const originalOverflow = document.body.style.overflow
+      const originalBodyOverflow = document.body.style.overflow
+      const originalHtmlOverflow = document.documentElement.style.overflow
       document.body.style.overflow = 'hidden'
+      document.documentElement.style.overflow = 'hidden'
       return () => {
-        document.body.style.overflow = originalOverflow
+        document.body.style.overflow = originalBodyOverflow
+        document.documentElement.style.overflow = originalHtmlOverflow
       }
     }
   }, [isOpen])
@@ -76,7 +89,7 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full ${
         scrolled || isOpen
-          ? 'bg-[#08070D] border-b border-brand-purple/15 py-3 sm:py-4 shadow-glass'
+          ? 'bg-[#08070D]/95 backdrop-blur-xl border-b border-brand-purple/15 py-3 sm:py-4 shadow-glass'
           : 'bg-transparent py-4 sm:py-6'
       }`}
     >
@@ -84,7 +97,7 @@ export default function Navbar() {
         {/* Brand Logo */}
         <Link
           to="/"
-          className="group flex items-center gap-2.5 tracking-tight text-white transition-opacity hover:opacity-90 flex-shrink-0"
+          className="group flex items-center gap-2.5 tracking-tight text-white transition-opacity hover:opacity-90 flex-shrink-0 min-h-[44px] min-w-[44px]"
           aria-label="DANIAL® Home"
         >
           <img
@@ -147,16 +160,16 @@ export default function Navbar() {
             />
           </MagneticButton>
 
-          {/* Mobile Menu Toggle Button */}
+          {/* Mobile Menu Toggle Button (Accessible 44x44px minimum target) */}
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isOpen}
             aria-controls="mobile-navigation-menu"
-            className="grid h-9 w-9 place-items-center rounded-full btn-icon md:hidden flex-shrink-0"
+            className="grid h-11 w-11 place-items-center rounded-full btn-icon md:hidden flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-brand-purple"
           >
-            {isOpen ? <X size={18} /> : <Menu size={18} />}
+            {isOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </nav>
@@ -175,7 +188,7 @@ export default function Navbar() {
             transition={{ duration: 0.2, ease: 'easeOut' }}
             className="absolute top-full left-0 right-0 h-[calc(100dvh-100%)] min-h-[calc(100vh-100%)] bg-[#08070D] border-t border-brand-purple/20 px-6 py-6 pb-12 overflow-y-auto flex flex-col justify-between md:hidden shadow-2xl"
           >
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-2">
               {navLinks.map((link, idx) => {
                 const isActive =
                   link.path === '/'
@@ -192,8 +205,8 @@ export default function Navbar() {
                     <Link
                       to={link.path}
                       onClick={() => setIsOpen(false)}
-                      className={`flex items-center justify-between border-b border-white/5 pb-3 pt-1 font-editorial text-2xl font-bold tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple focus-visible:ring-offset-2 focus-visible:ring-offset-[#08070D] rounded-lg px-1 ${
-                        isActive ? 'text-white' : 'text-brand-lilac/70 hover:text-white'
+                      className={`flex items-center justify-between border-b border-white/5 py-3.5 font-editorial text-2xl font-bold tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple rounded-lg px-2 min-h-[48px] ${
+                        isActive ? 'text-white bg-brand-purple/10' : 'text-brand-lilac/75 hover:text-white'
                       }`}
                     >
                       <span className="flex items-center gap-2.5">
@@ -211,7 +224,7 @@ export default function Navbar() {
               <Link
                 to="/contact"
                 onClick={() => setIsOpen(false)}
-                className="flex w-full items-center justify-center gap-2 rounded-xl py-3.5 font-mono text-xs uppercase tracking-wider btn-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple"
+                className="flex w-full items-center justify-center gap-2 rounded-xl py-3.5 font-mono text-xs uppercase tracking-wider btn-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple min-h-[48px]"
               >
                 <span>Start a Project</span>
                 <ArrowUpRight size={15} />
