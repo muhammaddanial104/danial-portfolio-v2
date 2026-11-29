@@ -4,7 +4,7 @@ import { Physics, RigidBody, BallCollider } from '@react-three/rapier'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 
-const palette = ['#ff654f', '#c7ed4a', '#a78bfa', '#ffbd59', '#69c9e8', '#f58ac5']
+const palette = ['#91A99A', '#C18B62', '#E8E5DC', '#B2C5B5', '#78877E', '#D39F78']
 
 function CursorCollider() {
   const body = useRef()
@@ -43,7 +43,7 @@ function Scene({ resetKey }) {
     <directionalLight position={[4, 7, 5]} intensity={2.5} castShadow shadow-mapSize={[1024, 1024]} />
     <Environment preset="studio" />
     <Physics gravity={[0, -4.5, 0]}>
-      <RigidBody type="fixed" restitution={0.7}><mesh position={[0, -2.05, 0]} receiveShadow><boxGeometry args={[13, .3, 4]} /><meshStandardMaterial color="#e5e2d9" roughness={.85} /></mesh></RigidBody>
+      <RigidBody type="fixed" restitution={0.7}><mesh position={[0, -2.05, 0]} receiveShadow><boxGeometry args={[13, .3, 4]} /><meshStandardMaterial color="#1C2925" roughness={.85} /></mesh></RigidBody>
       <RigidBody type="fixed" colliders={false}><BallCollider args={[.01]} position={[0, 0, -2]} /></RigidBody>
       {toys.map((toy, i) => <Toy key={`${resetKey}-${i}`} {...toy} index={i} />)}
       <CursorCollider />

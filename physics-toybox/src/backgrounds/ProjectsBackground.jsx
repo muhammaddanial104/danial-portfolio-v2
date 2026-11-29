@@ -111,11 +111,11 @@ export default function ProjectsBackground({ opacity = 1, reducedMotion = false 
     const sz = new Float32Array(CONSTELLATION_COUNT)
 
     const palette = [
-      new THREE.Color('#8B5CF6'), // Electric Purple
-      new THREE.Color('#A78BFA'), // Lavender
-      new THREE.Color('#C4B5FD'), // Light Lilac
-      new THREE.Color('#6D28D9'), // Violet
-      new THREE.Color('#FFFFFF'), // Pure White Star Core
+      new THREE.Color('#91A99A'), // Sage Green
+      new THREE.Color('#B2C5B5'), // Light Sage
+      new THREE.Color('#E8E5DC'), // Warm Ivory
+      new THREE.Color('#C18B62'), // Copper Highlight
+      new THREE.Color('#78877E'), // Muted Grey-Green
     ]
 
     for (let i = 0; i < CONSTELLATION_COUNT; i++) {
@@ -146,9 +146,9 @@ export default function ProjectsBackground({ opacity = 1, reducedMotion = false 
     const sz = new Float32Array(BG_STAR_COUNT)
 
     const palette = [
-      new THREE.Color('#6D28D9'),
-      new THREE.Color('#8B5CF6'),
-      new THREE.Color('#A78BFA'),
+      new THREE.Color('#34443B'),
+      new THREE.Color('#78877E'),
+      new THREE.Color('#91A99A'),
     ]
 
     for (let i = 0; i < BG_STAR_COUNT; i++) {

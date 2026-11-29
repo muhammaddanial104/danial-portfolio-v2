@@ -1,20 +1,21 @@
 /**
  * ============================================================================
- * DANIAL® — Tailwind CSS Design System Configuration
+ * DANIAL® — Tailwind CSS Design System: Midnight Forest Theme
  * ============================================================================
  * 
- * CORE BRAND PALETTE:
- * - Obsidian Dark: #08070D (Base canvas)
- * - Obsidian Surface / Card: #0E0B18, #130E22 (Translucent glass panels)
- * - Royal Violet: #6D28D9 (Deep cosmic undertones)
- * - Electric Purple: #8B5CF6 (Primary luminous energy accent)
- * - Lavender: #A78BFA (Secondary highlights & badges)
- * - Light Lilac: #E9D5FF (Primary high-contrast typographic text)
- * 
- * EDITORIAL TYPOGRAPHY:
- * - Editorial: 'Syne', sans-serif (Display headlines, brand title)
- * - Display: 'Space Grotesk', sans-serif (Body paragraphs, subheadings)
- * - Mono: 'DM Mono', monospace (Eyebrows, coordinates, tech tags)
+ * CORE PALETTE:
+ * - Main Background: #101A18
+ * - Secondary Background: #141F1C
+ * - Card Background: #1C2925
+ * - Elevated Surface: #25342E
+ * - Primary Text: #E8E5DC (Warm Ivory)
+ * - Secondary Text: #A9B2AA (Soft Moss Grey)
+ * - Muted Text: #78877E (Muted Forest Grey-Green)
+ * - Primary Accent: #91A99A (Sage Green)
+ * - Secondary Accent: #B2C5B5 (Light Sage)
+ * - Premium Highlight: #C18B62 (Warm Copper)
+ * - Borders: #34443B
+ * - Subtle Divider: #29382F
  */
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -22,19 +23,44 @@ export default {
   theme: {
     extend: {
       colors: {
+        forest: {
+          DEFAULT: '#101A18',
+          secondary: '#141F1C',
+          card: '#1C2925',
+          elevated: '#25342E',
+          border: '#34443B',
+          subtle: '#29382F',
+        },
+        sage: {
+          DEFAULT: '#91A99A',
+          light: '#B2C5B5',
+          dark: '#586E61',
+        },
+        copper: {
+          DEFAULT: '#C18B62',
+          light: '#D39F78',
+          dark: '#A6734C',
+        },
+        ivory: {
+          DEFAULT: '#E8E5DC',
+          secondary: '#A9B2AA',
+          muted: '#78877E',
+        },
+        // Backward-compatible semantic mappings for existing component classes
         obsidian: {
-          DEFAULT: '#08070D',
-          darker: '#040307',
-          surface: '#0E0B18',
-          card: '#130E22',
-          border: 'rgba(139, 92, 246, 0.15)',
+          DEFAULT: '#101A18',
+          darker: '#0B1311',
+          surface: '#141F1C',
+          card: '#1C2925',
+          border: '#34443B',
         },
         brand: {
-          violet: '#6D28D9',
-          purple: '#8B5CF6',
-          lavender: '#A78BFA',
-          lilac: '#E9D5FF',
-          darkViolet: '#4C1D95',
+          violet: '#25342E',
+          purple: '#91A99A',
+          lavender: '#B2C5B5',
+          lilac: '#E8E5DC',
+          darkViolet: '#1C2925',
+          copper: '#C18B62',
         },
       },
       fontFamily: {
@@ -43,13 +69,14 @@ export default {
         mono: ['DM Mono', 'monospace'],
       },
       boxShadow: {
-        'glow-sm': '0 0 20px -3px rgba(139, 92, 246, 0.25)',
-        'glow-lg': '0 0 50px -5px rgba(139, 92, 246, 0.35)',
-        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.45)',
+        'glow-sm': '0 0 20px -3px rgba(145, 169, 154, 0.15)',
+        'glow-lg': '0 0 40px -5px rgba(145, 169, 154, 0.22)',
+        'glass': '0 8px 32px 0 rgba(10, 16, 14, 0.55)',
+        'forest-card': '0 4px 20px -2px rgba(16, 26, 24, 0.5)',
       },
       backgroundImage: {
-        'radial-gradient-purple': 'radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.15) 0%, transparent 70%)',
-        'purple-glow-mesh': 'radial-gradient(at 80% 20%, rgba(109, 40, 217, 0.18) 0px, transparent 50%), radial-gradient(at 20% 80%, rgba(139, 92, 246, 0.15) 0px, transparent 50%)',
+        'radial-gradient-purple': 'radial-gradient(circle at 50% 0%, rgba(145, 169, 154, 0.08) 0%, transparent 70%)',
+        'purple-glow-mesh': 'radial-gradient(at 80% 20%, rgba(28, 41, 37, 0.4) 0px, transparent 50%), radial-gradient(at 20% 80%, rgba(37, 52, 46, 0.3) 0px, transparent 50%)',
       },
     },
   },

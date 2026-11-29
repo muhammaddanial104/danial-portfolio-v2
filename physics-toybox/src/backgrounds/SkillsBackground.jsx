@@ -95,9 +95,9 @@ export default function SkillsBackground({ opacity = 1, reducedMotion = false })
     const col = new Float32Array(NODE_COUNT * 3)
     const sz = new Float32Array(NODE_COUNT)
 
-    const cViolet = new THREE.Color('#6D28D9')
-    const cLavender = new THREE.Color('#8B5CF6')
-    const cLilac = new THREE.Color('#A78BFA')
+    const cViolet = new THREE.Color('#34443B')
+    const cLavender = new THREE.Color('#91A99A')
+    const cLilac = new THREE.Color('#B2C5B5')
 
     const gridW = viewport.width * 2.2
     const gridH = viewport.height * 2.4
@@ -156,7 +156,7 @@ export default function SkillsBackground({ opacity = 1, reducedMotion = false })
     const tipCol = new Float32Array(PILLAR_COUNT * 3)
     const tipSz = new Float32Array(PILLAR_COUNT)
 
-    const cTip = new THREE.Color('#C4B5FD')
+    const cTip = new THREE.Color('#C18B62')
     for (let i = 0; i < PILLAR_COUNT; i++) {
       tipCol[i * 3] = cTip.r
       tipCol[i * 3 + 1] = cTip.g
@@ -273,12 +273,12 @@ export default function SkillsBackground({ opacity = 1, reducedMotion = false })
           linePosArr[lIdx + 5] = posArr[rIdx + 2]
 
           const alpha = 0.08 * opacity
-          lineColArr[lIdx] = 0.45 * alpha
-          lineColArr[lIdx + 1] = 0.22 * alpha
-          lineColArr[lIdx + 2] = 0.85 * alpha
-          lineColArr[lIdx + 3] = 0.45 * alpha
-          lineColArr[lIdx + 4] = 0.22 * alpha
-          lineColArr[lIdx + 5] = 0.85 * alpha
+          lineColArr[lIdx] = 0.57 * alpha
+          lineColArr[lIdx + 1] = 0.66 * alpha
+          lineColArr[lIdx + 2] = 0.60 * alpha
+          lineColArr[lIdx + 3] = 0.57 * alpha
+          lineColArr[lIdx + 4] = 0.66 * alpha
+          lineColArr[lIdx + 5] = 0.60 * alpha
 
           segIdx++
         }
@@ -296,12 +296,12 @@ export default function SkillsBackground({ opacity = 1, reducedMotion = false })
           linePosArr[lIdx + 5] = posArr[tIdx + 2]
 
           const alpha = 0.08 * opacity
-          lineColArr[lIdx] = 0.45 * alpha
-          lineColArr[lIdx + 1] = 0.22 * alpha
-          lineColArr[lIdx + 2] = 0.85 * alpha
-          lineColArr[lIdx + 3] = 0.45 * alpha
-          lineColArr[lIdx + 4] = 0.22 * alpha
-          lineColArr[lIdx + 5] = 0.85 * alpha
+          lineColArr[lIdx] = 0.57 * alpha
+          lineColArr[lIdx + 1] = 0.66 * alpha
+          lineColArr[lIdx + 2] = 0.60 * alpha
+          lineColArr[lIdx + 3] = 0.57 * alpha
+          lineColArr[lIdx + 4] = 0.66 * alpha
+          lineColArr[lIdx + 5] = 0.60 * alpha
 
           segIdx++
         }
@@ -329,13 +329,13 @@ export default function SkillsBackground({ opacity = 1, reducedMotion = false })
       pillarPosArr[pIdx + 5] = z + pHeight
 
       const alpha = (0.12 + Math.sin(time * 2.5 + i) * 0.08) * opacity
-      pillarColArr[pIdx] = 0.30 * alpha
-      pillarColArr[pIdx + 1] = 0.12 * alpha
-      pillarColArr[pIdx + 2] = 0.65 * alpha
+      pillarColArr[pIdx] = 0.20 * alpha
+      pillarColArr[pIdx + 1] = 0.27 * alpha
+      pillarColArr[pIdx + 2] = 0.23 * alpha
 
-      pillarColArr[pIdx + 3] = 0.55 * alpha
-      pillarColArr[pIdx + 4] = 0.35 * alpha
-      pillarColArr[pIdx + 5] = 0.85 * alpha
+      pillarColArr[pIdx + 3] = 0.76 * alpha
+      pillarColArr[pIdx + 4] = 0.55 * alpha
+      pillarColArr[pIdx + 5] = 0.38 * alpha
 
       // Tip beacon position
       pillarTipPos[i * 3] = x

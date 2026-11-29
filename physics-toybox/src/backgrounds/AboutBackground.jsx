@@ -182,11 +182,11 @@ export default function AboutBackground({ opacity = 1, reducedMotion = false }) 
       uTime: { value: 0 },
       uMouse: { value: new THREE.Vector2(0, 0) },
       uOpacity: { value: opacity },
-      uColorSky: { value: new THREE.Color('#030208') },
-      uColorDarkViolet: { value: new THREE.Color('#2E1065') },
-      uColorElectricPurple: { value: new THREE.Color('#7C3AED') },
-      uColorLavender: { value: new THREE.Color('#A78BFA') },
-      uColorLilac: { value: new THREE.Color('#E9D5FF') },
+      uColorSky: { value: new THREE.Color('#101A18') },
+      uColorDarkViolet: { value: new THREE.Color('#141F1C') },
+      uColorElectricPurple: { value: new THREE.Color('#25342E') },
+      uColorLavender: { value: new THREE.Color('#91A99A') },
+      uColorLilac: { value: new THREE.Color('#E8E5DC') },
     }),
     []
   )

@@ -130,11 +130,11 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="relative min-h-screen w-full max-w-full overflow-x-hidden text-brand-lilac selection:bg-brand-purple selection:text-white bg-[#08070D]">
+      <div className="relative min-h-screen w-full max-w-full overflow-x-hidden text-[#A9B2AA] selection:bg-[#91A99A] selection:text-[#101A18] bg-[#101A18]">
         {/* Accessible Skip Link for Keyboard & Screen Reader Users */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-5 focus:py-2.5 focus:rounded-full focus:font-mono focus:text-xs focus:uppercase focus:tracking-wider btn-primary focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#A78BFA]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-5 focus:py-2.5 focus:rounded-full focus:font-mono focus:text-xs focus:uppercase focus:tracking-wider btn-primary focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#91A99A]"
         >
           Skip to main content
         </a>

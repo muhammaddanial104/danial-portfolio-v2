@@ -52,14 +52,14 @@ export default function ScrollTextReveal({
         gsap.fromTo(
           words,
           {
-            color: '#A09BB0',
+            color: '#78877E',
             opacity: 0.75,
             y: 3,
           },
           {
             color: (i, target) => {
               const isHl = target.getAttribute('data-highlight') === 'true'
-              return isHl ? '#E9D5FF' : '#FFFFFF'
+              return isHl ? '#C18B62' : '#E8E5DC'
             },
             opacity: 1,
             y: 0,
@@ -103,7 +103,7 @@ export default function ScrollTextReveal({
             aria-hidden="true"
             data-highlight={isHighlight ? 'true' : 'false'}
             className={`scroll-word inline-block mr-[0.28em] transition-colors ${
-              isHighlight ? 'italic text-brand-lavender font-medium' : ''
+              isHighlight ? 'italic text-[#91A99A] font-medium' : ''
             }`}
           >
             {word}

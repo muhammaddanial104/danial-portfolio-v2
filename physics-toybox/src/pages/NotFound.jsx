@@ -19,21 +19,21 @@ export default function NotFound() {
     <PageTransition className="pt-28 pb-20 md:pt-36 md:pb-28 min-h-[80vh] flex items-center justify-center">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-12 w-full text-center">
         {/* Eyebrow */}
-        <span className="font-mono text-xs uppercase tracking-widest text-brand-purple flex items-center justify-center gap-2">
-          <Compass size={14} className="text-brand-purple animate-spin-slow" />
+        <span className="font-mono text-xs uppercase tracking-widest text-[#91A99A] flex items-center justify-center gap-2">
+          <Compass size={14} className="text-[#91A99A] animate-spin-slow" />
           <span>404 // COORDINATE UNREACHABLE</span>
         </span>
 
         {/* 404 Headline */}
-        <h1 className="mt-6 font-editorial text-6xl sm:text-8xl md:text-9xl font-extrabold tracking-tight text-white leading-none">
+        <h1 className="mt-6 font-editorial text-6xl sm:text-8xl md:text-9xl font-extrabold tracking-tight text-[#E8E5DC] leading-none">
           LOST IN <br />
-          <span className="bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#A78BFA] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#91A99A] via-[#B2C5B5] to-[#E8E5DC] bg-clip-text text-transparent">
             DEEP SPACE.
           </span>
         </h1>
 
         {/* Descriptive Statement */}
-        <p className="mx-auto mt-6 max-w-lg font-display text-sm sm:text-base md:text-lg text-[#C4B5FD]/80 leading-relaxed">
+        <p className="mx-auto mt-6 max-w-lg font-display text-sm sm:text-base md:text-lg text-[#A9B2AA] leading-relaxed">
           The celestial coordinates you are searching for do not exist or have drifted beyond this universe's event horizon.
         </p>
 

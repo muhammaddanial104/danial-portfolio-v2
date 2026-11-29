@@ -80,13 +80,13 @@ export default class ErrorBoundary extends Component {
     if (this.state.hasError) {
       // Custom Fallback UI matching the Obsidian / Violet Art Studio aesthetic
       return (
-        <div className="min-h-screen w-full flex items-center justify-center bg-[#08070D] text-[#E9D5FF] px-4 py-16 relative overflow-hidden">
-          {/* Subtle ambient violet background glow */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#6D28D9]/15 blur-[120px] rounded-full pointer-events-none" />
+        <div className="min-h-screen w-full flex items-center justify-center bg-[#101A18] text-[#E8E5DC] px-4 py-16 relative overflow-hidden">
+          {/* Subtle ambient sage background glow */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#91A99A]/10 blur-[120px] rounded-full pointer-events-none" />
 
-          <div className="relative z-10 max-w-xl w-full p-8 sm:p-10 rounded-2xl bg-[#0E0B18]/80 backdrop-blur-xl border border-[#8B5CF6]/20 shadow-2xl shadow-[#6D28D9]/10 text-center">
+          <div className="relative z-10 max-w-xl w-full p-8 sm:p-10 rounded-2xl bg-[#1C2925] backdrop-blur-xl border border-[#34443B] shadow-2xl text-center">
             {/* Brand Logo & Ping */}
-            <div className="flex items-center justify-center gap-2 mb-6 font-mono text-[11px] uppercase tracking-widest text-[#A78BFA]">
+            <div className="flex items-center justify-center gap-2 mb-6 font-mono text-[11px] uppercase tracking-widest text-[#91A99A]">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#EF4444] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#EF4444]" />
@@ -95,12 +95,12 @@ export default class ErrorBoundary extends Component {
             </div>
 
             {/* Title */}
-            <h1 className="font-syne text-3xl sm:text-4xl font-bold tracking-tight text-white mb-3">
+            <h1 className="font-syne text-3xl sm:text-4xl font-bold tracking-tight text-[#E8E5DC] mb-3">
               Sector Temporarily Unstable
             </h1>
 
             {/* Description */}
-            <p className="font-grotesk text-sm sm:text-base text-[#A78BFA]/80 leading-relaxed mb-8">
+            <p className="font-grotesk text-sm sm:text-base text-[#A9B2AA] leading-relaxed mb-8">
               An unexpected anomaly occurred while rendering this digital world.
               The core systems remain intact. You can restore the state below.
             </p>
@@ -125,22 +125,22 @@ export default class ErrorBoundary extends Component {
 
             {/* Collapsible Technical Details (for developer diagnostics) */}
             {this.state.error && (
-              <div className="text-left mt-6 pt-6 border-t border-[#8B5CF6]/15">
+              <div className="text-left mt-6 pt-6 border-t border-[#29382F]">
                 <button
                   type="button"
                   onClick={this.toggleDetails}
-                  className="text-[11px] font-mono text-[#A78BFA]/80 hover:text-white transition-colors underline flex items-center gap-1 mx-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] rounded px-2 py-0.5 cursor-pointer"
+                  className="text-[11px] font-mono text-[#A9B2AA] hover:text-[#E8E5DC] transition-colors underline flex items-center gap-1 mx-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91A99A] rounded px-2 py-0.5 cursor-pointer"
                 >
                   {this.state.showDetails ? '▲ Hide Anomaly Telemetry' : '▼ View Anomaly Telemetry'}
                 </button>
 
                 {this.state.showDetails && (
-                  <div className="mt-3 p-3 rounded-lg bg-[#050408] border border-[#8B5CF6]/20 font-mono text-[11px] text-[#A78BFA] overflow-x-auto max-h-48 leading-relaxed">
+                  <div className="mt-3 p-3 rounded-lg bg-[#141F1C] border border-[#34443B] font-mono text-[11px] text-[#A9B2AA] overflow-x-auto max-h-48 leading-relaxed">
                     <p className="text-[#EF4444] font-semibold mb-1">
                       {this.state.error.toString()}
                     </p>
                     {this.state.errorInfo?.componentStack && (
-                      <pre className="text-[#A78BFA]/70 whitespace-pre-wrap">
+                      <pre className="text-[#A9B2AA]/80 whitespace-pre-wrap">
                         {this.state.errorInfo.componentStack}
                       </pre>
                     )}

@@ -7,45 +7,64 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* Official Midnight Forest Design Tokens */
+  --bg-primary: #101A18;
+  --bg-secondary: #141F1C;
+  --bg-card: #1C2925;
+  --bg-elevated: #25342E;
+
+  --text-primary: #E8E5DC;
+  --text-secondary: #A9B2AA;
+  --text-muted: #78877E;
+
+  --accent-primary: #91A99A;
+  --accent-secondary: #B2C5B5;
+  --accent-copper: #C18B62;
+
+  --border-primary: #34443B;
+  --border-subtle: #29382F;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #08070D;
-  color: #E9D5FF;
+  background-color: #101A18;
+  color: #E8E5DC;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   overflow-x: hidden;
-  background-color: #08070D;
+  background-color: #101A18;
+  color: #E8E5DC;
 }
 
-/* Custom Obsidian Scrollbar */
+/* Custom Midnight Forest Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #08070D;
+  background: #101A18;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #231C38;
+  background: #25342E;
   border-radius: 4px;
+  border: 1px solid #34443B;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #6D28D9;
+  background: #34443B;
 }
 
-/* Glassmorphism utility */
+/* Midnight Forest Glassmorphism & Surface Utility */
 .glass-panel {
-  background: rgba(14, 11, 24, 0.7);
+  background: rgba(28, 41, 37, 0.78);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(139, 92, 246, 0.15);
+  border: 1px solid #34443B;
 }
 
 .glass-panel-hover {
@@ -53,26 +72,28 @@ body {
 }
 
 .glass-panel-hover:hover {
-  border-color: rgba(167, 139, 250, 0.35);
-  box-shadow: 0 0 30px -5px rgba(139, 92, 246, 0.25);
+  border-color: #91A99A;
+  box-shadow: 0 4px 24px -2px rgba(16, 26, 24, 0.6);
   transform: translateY(-2px);
 }
 
-/* Animated violet-to-lavender gradient text shimmer */
-.text-shimmer-violet {
+/* Animated Organic Sage & Warm Ivory Text Shimmer */
+.text-shimmer-violet,
+.text-shimmer-forest {
   background: linear-gradient(
     90deg,
-    #6D28D9 0%,
-    #8B5CF6 25%,
-    #E9D5FF 50%,
-    #A78BFA 75%,
-    #6D28D9 100%
+    #91A99A 0%,
+    #B2C5B5 25%,
+    #E8E5DC 50%,
+    #91A99A 75%,
+    #C18B62 88%,
+    #91A99A 100%
   );
   background-size: 200% auto;
   color: transparent;
   -webkit-background-clip: text;
   background-clip: text;
-  animation: shimmerMove 6s linear infinite;
+  animation: shimmerMove 8s linear infinite;
 }
 
 @keyframes shimmerMove {
@@ -83,14 +104,14 @@ body {
 /* Kinetic scroll-fill text base */
 .kinetic-word {
   display: inline-block;
-  color: #38304B;
+  color: #78877E;
   transition: color 0.15s ease, opacity 0.15s ease;
   will-change: color, opacity;
 }
 
 .kinetic-word-highlight {
   display: inline-block;
-  color: #38304B;
+  color: #78877E;
   transition: color 0.15s ease, opacity 0.15s ease, text-shadow 0.2s ease;
   will-change: color, opacity, text-shadow;
 }
@@ -107,8 +128,8 @@ body {
   bottom: -2px;
   left: 0;
   width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, #8B5CF6, #E9D5FF);
+  height: 1.5px;
+  background: linear-gradient(90deg, #91A99A, #E8E5DC);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -124,32 +145,37 @@ canvas {
 }
 
 /* ============================================================================
-   DANIAL® — Global Button Color System (Electric Violet & Lavender Palette)
+   DANIAL® — Midnight Forest Button System
+   Primary: Sage background (#91A99A) with Dark Forest text (#101A18)
+   Secondary: Forest surface (#141F1C) + Subtle Sage border (#34443B -> #91A99A) + Warm Ivory text
+   Icon: Forest surface (#1C2925) + Subtle border
    ============================================================================ */
 
-/* Primary Button: Electric Violet -> Lavender Hover -> Deep Violet Active */
+/* Primary Button: Sage (#91A99A) -> Light Sage (#B2C5B5) -> Forest text */
 .btn-primary {
-  background-color: #8B5CF6;
-  color: #08070D;
+  background-color: #91A99A;
+  color: #101A18;
   font-weight: 600;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 0 20px -3px rgba(139, 92, 246, 0.25);
+  box-shadow: 0 2px 10px -2px rgba(16, 26, 24, 0.4);
 }
 
 .btn-primary:hover {
-  background-color: #A78BFA;
-  color: #08070D;
-  box-shadow: 0 0 25px -2px rgba(167, 139, 250, 0.45);
+  background-color: #B2C5B5;
+  color: #101A18;
+  box-shadow: 0 4px 18px -2px rgba(145, 169, 154, 0.28);
+  transform: translateY(-1px);
 }
 
 .btn-primary:active {
-  background-color: #6D28D9;
-  color: #FFFFFF;
+  background-color: #73897B;
+  color: #101A18;
+  transform: translateY(0);
 }
 
 .btn-primary:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px #08070D, 0 0 0 4px #A78BFA;
+  box-shadow: 0 0 0 2px #101A18, 0 0 0 4px #91A99A;
 }
 
 .btn-primary:disabled {
@@ -158,29 +184,31 @@ canvas {
   pointer-events: none;
 }
 
-/* Secondary Button: Dark Obsidian-Violet (#171023) + #6D28D9 Border */
+/* Secondary Button: Dark Forest surface (#141F1C) + #34443B Border -> Hover #91A99A */
 .btn-secondary {
-  background-color: #171023;
-  border: 1px solid #6D28D9;
-  color: #FFFFFF;
+  background-color: #141F1C;
+  border: 1px solid #34443B;
+  color: #E8E5DC;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-secondary:hover {
-  background-color: #1E152E;
-  border-color: #8B5CF6;
+  background-color: #1C2925;
+  border-color: #91A99A;
   color: #FFFFFF;
-  box-shadow: 0 0 20px -3px rgba(139, 92, 246, 0.25);
+  box-shadow: 0 2px 14px -2px rgba(16, 26, 24, 0.5);
+  transform: translateY(-1px);
 }
 
 .btn-secondary:active {
-  background-color: #120B1C;
-  border-color: #6D28D9;
+  background-color: #101A18;
+  border-color: #34443B;
+  transform: translateY(0);
 }
 
 .btn-secondary:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px #08070D, 0 0 0 4px #A78BFA;
+  box-shadow: 0 0 0 2px #101A18, 0 0 0 4px #91A99A;
 }
 
 .btn-secondary:disabled {
@@ -191,125 +219,67 @@ canvas {
 
 /* Icon / Compact Action Button */
 .btn-icon {
-  background-color: #171023;
-  border: 1px solid #6D28D9;
-  color: #FFFFFF;
+  background-color: #141F1C;
+  border: 1px solid #34443B;
+  color: #E8E5DC;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-icon:hover {
-  background-color: #8B5CF6;
-  border-color: #A78BFA;
-  color: #08070D;
-  box-shadow: 0 0 16px -2px rgba(167, 139, 250, 0.35);
+  background-color: #25342E;
+  border-color: #91A99A;
+  color: #FFFFFF;
+  transform: translateY(-1px);
 }
 
 .btn-icon:active {
-  background-color: #6D28D9;
-  border-color: #6D28D9;
+  background-color: #101A18;
+  border-color: #34443B;
+  transform: translateY(0);
 }
 
 .btn-icon:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px #08070D, 0 0 0 4px #A78BFA;
+  box-shadow: 0 0 0 2px #101A18, 0 0 0 4px #91A99A;
 }
 
-/* ============================================================================
-   DANIAL® — 360° Moving Violet Light Border Glow Effect
-   ============================================================================ */
-
-@property --border-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
+/* Copper Accent Button / Badge (Restrained premium highlight) */
+.btn-copper {
+  background-color: #C18B62;
+  color: #101A18;
+  font-weight: 600;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes borderRotate {
-  0% {
-    --border-angle: 0deg;
-  }
-  100% {
-    --border-angle: 360deg;
-  }
+.btn-copper:hover {
+  background-color: #D39F78;
+  box-shadow: 0 4px 18px -2px rgba(193, 139, 98, 0.3);
 }
 
+/* Refined Subtle Midnight Forest Card Border */
 .card-glow-border {
-  --border-delay: 0s;
-  --glow-speed: 6s;
   position: relative;
-  isolation: isolate;
+  border: 1px solid #34443B;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
-.card-glow-border::before {
-  content: '';
-  position: absolute;
-  inset: -1.5px;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: conic-gradient(
-    from var(--border-angle),
-    #2B1748 0deg,
-    #2B1748 260deg,
-    #6D28D9 300deg,
-    #8B5CF6 335deg,
-    #C4B5FD 355deg,
-    #FFFFFF 360deg
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  animation: borderRotate var(--glow-speed) linear infinite;
-  animation-delay: var(--border-delay);
-  z-index: 1;
-  transition: filter 0.3s ease;
+.card-glow-border:hover {
+  border-color: rgba(145, 169, 154, 0.5);
+  box-shadow: 0 6px 28px -4px rgba(16, 26, 24, 0.6);
 }
 
-.card-glow-border:hover::before {
-  animation-duration: 4s;
-  filter: drop-shadow(0 0 5px rgba(196, 181, 253, 0.45));
+/* Stagger utilities maintained for compatibility */
+.card-glow-stagger {
+  will-change: transform, border-color;
 }
-
-/* Staggered desynchronization across cards */
-.card-glow-stagger:nth-child(2n)::before {
-  --border-delay: -1.2s;
-}
-.card-glow-stagger:nth-child(3n)::before {
-  --border-delay: -2.4s;
-}
-.card-glow-stagger:nth-child(4n)::before {
-  --border-delay: -3.6s;
-}
-.card-glow-stagger:nth-child(5n)::before {
-  --border-delay: -4.8s;
-}
-
-/* Explicit delay utility classes */
-.glow-delay-1::before { --border-delay: -1.2s; }
-.glow-delay-2::before { --border-delay: -2.4s; }
-.glow-delay-3::before { --border-delay: -3.6s; }
-.glow-delay-4::before { --border-delay: -4.8s; }
 
 /* Accessibility: Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   .btn-primary,
   .btn-secondary,
-  .btn-icon {
+  .btn-icon,
+  .btn-copper,
+  .card-glow-border {
     transition: none !important;
-  }
-  .card-glow-border::before {
-    animation: none;
-    background: #2B1748;
-  }
-  .card-glow-border:hover::before {
-    filter: none;
-  }
-}
-
-/* Mobile optimization */
-@media (max-width: 640px) {
-  .card-glow-border:hover::before {
-    filter: drop-shadow(0 0 2px rgba(196, 181, 253, 0.3));
   }
 }

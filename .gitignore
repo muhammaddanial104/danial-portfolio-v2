@@ -25,3 +25,7 @@ dist-ssr
 
 # Backups
 src_phase1_backup
+
+# Vercel
+.vercel
+
