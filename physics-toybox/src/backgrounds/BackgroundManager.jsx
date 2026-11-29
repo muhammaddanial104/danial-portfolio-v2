@@ -151,7 +151,7 @@ function SceneSwitcher({ activeWorld, reducedMotion }) {
  */
 function WebGLFallback() {
   return (
-    <div className="fixed inset-0 z-0 h-full w-full bg-[#101A18] opacity-70 pointer-events-none" />
+    <div className="fixed inset-0 z-0 h-full w-full bg-[#090A10] opacity-70 pointer-events-none" />
   )
 }
 
@@ -196,7 +196,7 @@ export default function BackgroundManager() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 z-0 h-full w-full pointer-events-none select-none overflow-hidden bg-[#101A18]"
+      className="fixed inset-0 z-0 h-full w-full pointer-events-none select-none overflow-hidden bg-[#090A10]"
     >
       <Canvas
         camera={{ position: [0, 0, 4.6], fov: 46 }}

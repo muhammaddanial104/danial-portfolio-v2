@@ -75,7 +75,7 @@ export default function Footer() {
   ]
 
   return (
-    <footer className="w-full max-w-full overflow-hidden border-t border-[#34443B] bg-[#101A18]/95 backdrop-blur-xl py-10 md:py-12 relative z-20">
+    <footer className="w-full max-w-full overflow-hidden border-t border-[#232738] bg-[#090A10]/95 backdrop-blur-xl py-10 md:py-12 relative z-20">
       <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center md:px-12 w-full">
         <div>
           <div className="flex items-center gap-3">
@@ -85,26 +85,26 @@ export default function Footer() {
                 alt="DANIAL® Icon"
                 className="h-8 w-8 sm:h-9 sm:w-9 rounded-xl object-contain shadow-glow-sm"
               />
-              <span className="font-editorial text-lg sm:text-xl font-bold tracking-wider text-[#E8E5DC]">
-                DANIAL<span className="text-[#91A99A] font-mono text-xs ml-0.5">®</span>
+              <span className="font-editorial text-lg sm:text-xl font-bold tracking-wider text-[#F9FAFB]">
+                DANIAL<span className="text-[#FF5757] font-mono text-xs ml-0.5">®</span>
               </span>
             </Link>
-            <span className="font-mono text-[9px] sm:text-[10px] font-normal tracking-widest text-[#A9B2AA]/80 border-l border-[#34443B] pl-3">
+            <span className="font-mono text-[9px] sm:text-[10px] font-normal tracking-widest text-[#9CA3AF]/80 border-l border-[#232738] pl-3">
               / STUDIO
             </span>
           </div>
-          <p className="mt-2 font-mono text-[11px] sm:text-xs text-[#78877E]">
+          <p className="mt-2 font-mono text-[11px] sm:text-xs text-[#6B7280]">
             Digital Experiences & 3D Web Creative Development.
           </p>
         </div>
 
         {/* Footer Navigation */}
-        <div className="flex flex-wrap gap-4 sm:gap-6 font-mono text-[10px] uppercase tracking-wider text-[#A9B2AA]">
+        <div className="flex flex-wrap gap-4 sm:gap-6 font-mono text-[10px] uppercase tracking-wider text-[#9CA3AF]">
           {footerLinks.map((link) => (
             <Link
               key={link.name}
               to={link.path}
-              className="hover:text-[#E8E5DC] transition-colors"
+              className="hover:text-[#F9FAFB] transition-colors"
             >
               {link.name}
             </Link>
@@ -124,7 +124,7 @@ export default function Footer() {
                 rel={isMail ? undefined : 'noopener noreferrer'}
                 aria-label={item.label}
                 title={item.name}
-                className="grid h-8 w-8 place-items-center rounded-full btn-icon text-[#A9B2AA] hover:text-[#E8E5DC]"
+                className="grid h-8 w-8 place-items-center rounded-full btn-icon text-[#9CA3AF] hover:text-[#FF5757]"
               >
                 <Icon size={14} />
               </a>
@@ -133,7 +133,7 @@ export default function Footer() {
         </div>
 
         {/* Copyright & Top Trigger */}
-        <div className="flex flex-wrap items-center justify-between sm:justify-start gap-4 sm:gap-6 font-mono text-[10px] sm:text-xs uppercase tracking-widest text-[#78877E]">
+        <div className="flex flex-wrap items-center justify-between sm:justify-start gap-4 sm:gap-6 font-mono text-[10px] sm:text-xs uppercase tracking-widest text-[#6B7280]">
           <span>© 2026 DANIAL®</span>
           <button
             type="button"

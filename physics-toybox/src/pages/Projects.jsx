@@ -95,8 +95,8 @@ export default function Projects() {
       case 'Under Development':
       case 'In Progress':
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34443B] bg-[#141F1C] px-3 py-0.5 text-[11px] font-mono text-[#91A99A]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#91A99A] animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#232738] bg-[#10121C] px-3 py-0.5 text-[11px] font-mono text-[#FF884B]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#FF5757] animate-pulse" />
             Under Development
           </span>
         )
@@ -104,8 +104,8 @@ export default function Projects() {
       case 'Concept':
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34443B] bg-[#141F1C] px-3 py-0.5 text-[11px] font-mono text-[#A9B2AA]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#A9B2AA]/70" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#232738] bg-[#10121C] px-3 py-0.5 text-[11px] font-mono text-[#9CA3AF]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#9CA3AF]/70" />
             Upcoming
           </span>
         )
@@ -116,22 +116,22 @@ export default function Projects() {
     <PageTransition className="pt-28 pb-20 md:pt-36 md:pb-28">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-12 w-full">
         {/* Editorial Eyebrow & Headline */}
-        <div className="border-b border-[#34443B] pb-8 mb-10">
-          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[#91A99A] mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#91A99A] animate-pulse" />
+        <div className="border-b border-[#232738] pb-8 mb-10">
+          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[#FF884B] mb-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#FF5757] animate-pulse" />
             <CharRevealLabel text="03 // SELECTED WORKS & CASE STUDIES" />
           </div>
-          <h1 className="font-editorial text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-[#E8E5DC] leading-tight">
-            CURATED <span className="text-shimmer-forest italic font-display">SYSTEMS.</span>
+          <h1 className="font-editorial text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-[#F9FAFB] leading-tight">
+            CURATED <span className="text-shimmer-prism italic font-display">SYSTEMS.</span>
           </h1>
-          <p className="mt-4 max-w-2xl font-display text-sm sm:text-base md:text-lg text-[#A9B2AA] leading-relaxed">
+          <p className="mt-4 max-w-2xl font-display text-sm sm:text-base md:text-lg text-[#9CA3AF] leading-relaxed">
             A curated portfolio of {projectsData.length} full-stack applications, interactive 3D WebGL experiences, and client-side web utilities. Built with focus on clean architecture, performance, and tactile elegance.
           </p>
 
           {/* Category Filter Tabs */}
           <div className="mt-8 flex flex-wrap items-center gap-2.5">
-            <span className="flex items-center gap-1.5 font-mono text-xs text-[#78877E] mr-2">
-              <Filter size={13} className="text-[#91A99A]" />
+            <span className="flex items-center gap-1.5 font-mono text-xs text-[#6B7280] mr-2">
+              <Filter size={13} className="text-[#FF884B]" />
               <span>Filter:</span>
             </span>
             {FILTER_TABS.map((tab) => {
@@ -143,12 +143,12 @@ export default function Projects() {
                   onClick={() => setActiveFilter(tab.id)}
                   className={`rounded-full px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-all duration-300 flex items-center gap-1.5 cursor-pointer ${
                     isActive
-                      ? 'btn-primary border border-[#91A99A]'
-                      : 'btn-secondary text-[#A9B2AA]'
+                      ? 'btn-primary border border-[#FF5757]'
+                      : 'btn-secondary text-[#9CA3AF]'
                   }`}
                 >
                   <span>{tab.label}</span>
-                  <span className={`text-[10px] rounded-full px-1.5 py-0.2 ${isActive ? 'bg-[#101A18]/25 text-[#101A18] font-bold' : 'bg-[#25342E] text-[#91A99A]'}`}>
+                  <span className={`text-[10px] rounded-full px-1.5 py-0.2 ${isActive ? 'bg-white/25 text-white font-bold' : 'bg-[#1C2033] text-[#FF884B]'}`}>
                     {tab.count}
                   </span>
                 </button>
@@ -167,24 +167,24 @@ export default function Projects() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ delay: idx * 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="group relative rounded-3xl card-glow-border bg-[#1C2925] p-7 sm:p-9 md:p-10 backdrop-blur-2xl shadow-glass transition-all duration-300 hover:shadow-[0_0_25px_rgba(145,169,154,0.15)] hover:-translate-y-1.5 flex flex-col justify-between"
+              className="group relative rounded-3xl card-glow-border bg-[#151826] p-7 sm:p-9 md:p-10 backdrop-blur-2xl shadow-glass transition-all duration-300 hover:shadow-[0_0_25px_rgba(255,87,87,0.18)] hover:-translate-y-1.5 flex flex-col justify-between"
             >
               {/* Subtle ambient radiant glow on hover */}
-              <div className="pointer-events-none absolute inset-0 rounded-3xl bg-gradient-to-br from-[#91A99A]/10 via-transparent to-[#1C2925]/5 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+              <div className="pointer-events-none absolute inset-0 rounded-3xl bg-gradient-to-br from-[#FF5757]/10 via-transparent to-[#151826]/5 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
               <div>
                 {/* Header Tag Bar */}
-                <div className="flex items-center justify-between text-[#91A99A] font-mono text-[10px] sm:text-xs">
+                <div className="flex items-center justify-between text-[#FF884B] font-mono text-[10px] sm:text-xs">
                   <div className="flex items-center gap-2">
-                    <span className="text-[#91A99A] font-semibold font-mono">PROJ // {project.num}</span>
+                    <span className="text-[#FF884B] font-semibold font-mono">PROJ // {project.num}</span>
                     <span className="text-white/20">•</span>
-                    <span className="text-[#A9B2AA]">{project.category}</span>
+                    <span className="text-[#9CA3AF]">{project.category}</span>
                   </div>
                   <div>{getStatusBadge(project.status)}</div>
                 </div>
 
                 {/* Project Title */}
-                <h2 className="mt-5 font-editorial text-2xl sm:text-3xl md:text-4xl font-bold text-[#E8E5DC] group-hover:text-[#B2C5B5] transition-colors">
+                <h2 className="mt-5 font-editorial text-2xl sm:text-3xl md:text-4xl font-bold text-[#F9FAFB] group-hover:text-[#FF884B] transition-colors">
                   {project.title}
                 </h2>
 
@@ -192,7 +192,7 @@ export default function Projects() {
                 <ScrollTextReveal
                   text={project.shortDesc}
                   highlightWords={['production-grade', 'client-side', 'real-time', 'intelligent', 'all-in-one', 'generative', 'full-stack', 'pdf']}
-                  className="mt-3.5 text-xs sm:text-sm md:text-base leading-relaxed text-[#A9B2AA]"
+                  className="mt-3.5 text-xs sm:text-sm md:text-base leading-relaxed text-[#9CA3AF]"
                 />
 
                 {/* Direct Live URL Badge when available */}
@@ -213,13 +213,13 @@ export default function Projects() {
                 )}
 
                 {/* Key Capabilities List */}
-                <div className="mt-6 space-y-2 border-t border-[#29382F] pt-5">
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#91A99A] font-semibold">
+                <div className="mt-6 space-y-2 border-t border-[#1C2030] pt-5">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#FF884B] font-semibold">
                     Key Capabilities:
                   </span>
                   {project.features.slice(0, 3).map((feat, fIdx) => (
-                    <div key={fIdx} className="flex items-start gap-2.5 font-display text-xs sm:text-sm text-[#A9B2AA]">
-                      <CheckCircle2 size={13} className="text-[#91A99A] mt-0.5 flex-shrink-0" />
+                    <div key={fIdx} className="flex items-start gap-2.5 font-display text-xs sm:text-sm text-[#9CA3AF]">
+                      <CheckCircle2 size={13} className="text-[#FF5757] mt-0.5 flex-shrink-0" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -227,18 +227,18 @@ export default function Projects() {
               </div>
 
               {/* Bottom Tech Stack & Action Links */}
-              <div className="mt-8 pt-5 border-t border-[#29382F] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="mt-8 pt-5 border-t border-[#1C2030] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex flex-wrap gap-1.5 sm:gap-2">
                   {project.tech.slice(0, 4).map((t) => (
                     <span
                       key={t}
-                      className="rounded-md border border-[#34443B] bg-[#141F1C] px-2 py-0.5 font-mono text-[10px] text-[#A9B2AA]"
+                      className="rounded-md border border-[#232738] bg-[#10121C] px-2 py-0.5 font-mono text-[10px] text-[#9CA3AF]"
                     >
                       {t}
                     </span>
                   ))}
                   {project.tech.length > 4 && (
-                    <span className="rounded-md border border-[#34443B] bg-[#25342E] px-2 py-0.5 font-mono text-[10px] text-[#91A99A]">
+                    <span className="rounded-md border border-[#232738] bg-[#1C2033] px-2 py-0.5 font-mono text-[10px] text-[#FF884B]">
                       +{project.tech.length - 4} more
                     </span>
                   )}
@@ -262,7 +262,7 @@ export default function Projects() {
                         type="button"
                         onClick={(e) => handleActionClick(e, project, 'github')}
                         title="View GitHub Repository"
-                        className="p-1.5 rounded-full btn-icon text-[#A9B2AA] hover:text-[#E8E5DC]"
+                        className="p-1.5 rounded-full btn-icon text-[#9CA3AF] hover:text-[#F9FAFB]"
                         aria-label={`GitHub link for ${project.title}`}
                       >
                         <Github size={14} />
@@ -271,7 +271,7 @@ export default function Projects() {
                         type="button"
                         onClick={(e) => handleActionClick(e, project, 'live')}
                         title="Open Live Demonstration"
-                        className="p-1.5 rounded-full btn-icon text-[#A9B2AA] hover:text-[#E8E5DC]"
+                        className="p-1.5 rounded-full btn-icon text-[#9CA3AF] hover:text-[#F9FAFB]"
                         aria-label={`Live Demo link for ${project.title}`}
                       >
                         <ExternalLink size={14} />
@@ -288,7 +288,7 @@ export default function Projects() {
         <AnimatePresence>
           {selectedProject && (
             <div
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-[#101A18]/85 backdrop-blur-xl"
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-[#090A10]/85 backdrop-blur-xl"
               onClick={() => setSelectedProject(null)}
               role="dialog"
               aria-modal="true"
@@ -300,45 +300,45 @@ export default function Projects() {
                 exit={{ opacity: 0, scale: 0.95, y: 16 }}
                 transition={{ duration: 0.25, ease: 'easeOut' }}
                 onClick={(e) => e.stopPropagation()}
-                className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-[#34443B] bg-[#141F1C] p-6 sm:p-8 md:p-10 shadow-[0_0_60px_rgba(0,0,0,0.6)] text-left"
+                className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-[#232738] bg-[#10121C] p-6 sm:p-8 md:p-10 shadow-[0_0_60px_rgba(0,0,0,0.8)] text-left"
               >
                 {/* Close Button */}
                 <button
                   type="button"
                   onClick={() => setSelectedProject(null)}
-                  className="absolute top-6 right-6 p-2 rounded-full btn-icon text-[#A9B2AA] hover:text-[#E8E5DC]"
+                  className="absolute top-6 right-6 p-2 rounded-full btn-icon text-[#9CA3AF] hover:text-[#F9FAFB]"
                   aria-label="Close project modal"
                 >
                   <X size={16} />
                 </button>
 
                 {/* Eyebrow & Status */}
-                <div className="flex items-center gap-3 text-[#A9B2AA] font-mono text-xs">
-                  <span className="text-[#91A99A] font-semibold">PROJECT // {selectedProject.num}</span>
+                <div className="flex items-center gap-3 text-[#9CA3AF] font-mono text-xs">
+                  <span className="text-[#FF884B] font-semibold">PROJECT // {selectedProject.num}</span>
                   <span className="text-white/20">•</span>
                   <span>{selectedProject.category}</span>
                   <div className="ml-auto mr-10 sm:mr-8">{getStatusBadge(selectedProject.status)}</div>
                 </div>
 
                 {/* Title */}
-                <h3 id="modal-project-title" className="mt-4 font-editorial text-3xl sm:text-4xl font-bold text-[#E8E5DC]">
+                <h3 id="modal-project-title" className="mt-4 font-editorial text-3xl sm:text-4xl font-bold text-[#F9FAFB]">
                   {selectedProject.title}
                 </h3>
 
                 {/* Full Description */}
-                <p className="mt-4 font-display text-sm sm:text-base text-[#A9B2AA] leading-relaxed">
+                <p className="mt-4 font-display text-sm sm:text-base text-[#9CA3AF] leading-relaxed">
                   {selectedProject.description}
                 </p>
 
                 {/* Key Features & Architectural Scope */}
-                <div className="mt-6 rounded-2xl border border-[#34443B] bg-[#1C2925] p-5">
-                  <h4 className="font-mono text-xs uppercase tracking-wider text-[#91A99A] font-semibold mb-3">
+                <div className="mt-6 rounded-2xl border border-[#232738] bg-[#151826] p-5">
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-[#FF884B] font-semibold mb-3">
                     Key Features & Capabilities
                   </h4>
                   <div className="space-y-2.5">
                     {selectedProject.features.map((feat, fIdx) => (
-                      <div key={fIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#A9B2AA] font-display">
-                        <CheckCircle2 size={14} className="text-[#91A99A] mt-0.5 flex-shrink-0" />
+                      <div key={fIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#9CA3AF] font-display">
+                        <CheckCircle2 size={14} className="text-[#FF5757] mt-0.5 flex-shrink-0" />
                         <span>{feat}</span>
                       </div>
                     ))}
@@ -347,14 +347,14 @@ export default function Projects() {
 
                 {/* Technology Stack */}
                 <div className="mt-6">
-                  <h4 className="font-mono text-xs uppercase tracking-wider text-[#91A99A] font-semibold mb-2.5">
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-[#FF884B] font-semibold mb-2.5">
                     Technology Stack & Tooling
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {selectedProject.tech.map((t) => (
                       <span
                         key={t}
-                        className="rounded-lg border border-[#34443B] bg-[#25342E] px-3 py-1 font-mono text-xs text-[#E8E5DC]"
+                        className="rounded-lg border border-[#232738] bg-[#1C2033] px-3 py-1 font-mono text-xs text-[#F9FAFB]"
                       >
                         {t}
                       </span>
@@ -363,16 +363,16 @@ export default function Projects() {
                 </div>
 
                 {/* Verification & Repository Notice */}
-                <div className="mt-6 pt-5 border-t border-[#29382F] flex items-start gap-3 text-xs text-[#78877E] font-mono">
-                  <Info size={15} className="text-[#91A99A] mt-0.5 flex-shrink-0" />
+                <div className="mt-6 pt-5 border-t border-[#1C2030] flex items-start gap-3 text-xs text-[#6B7280] font-mono">
+                  <Info size={15} className="text-[#FF884B] mt-0.5 flex-shrink-0" />
                   <div>
-                    <span className="font-semibold text-[#91A99A]">Status Note: </span>
+                    <span className="font-semibold text-[#FF884B]">Status Note: </span>
                     <span>{selectedProject.verifiedNotes}</span>
                   </div>
                 </div>
 
                 {/* Action Footer */}
-                <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#29382F]">
+                <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#1C2030]">
                   <div className="flex items-center gap-3 w-full sm:w-auto">
                     {selectedProject.status === 'Completed' ? (
                       <>
@@ -394,13 +394,13 @@ export default function Projects() {
                         </button>
                       </>
                     ) : (selectedProject.status === 'Under Development' || selectedProject.status === 'In Progress') ? (
-                      <span className="inline-flex items-center gap-2 rounded-full border border-[#34443B] bg-[#141F1C] px-4 py-2 font-mono text-xs text-[#91A99A]">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#91A99A] animate-pulse" />
+                      <span className="inline-flex items-center gap-2 rounded-full border border-[#232738] bg-[#151826] px-4 py-2 font-mono text-xs text-[#FF884B]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#FF5757] animate-pulse" />
                         Under Active Development
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-2 rounded-full border border-[#34443B] bg-[#141F1C] px-4 py-2 font-mono text-xs text-[#A9B2AA]">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#A9B2AA]/70" />
+                      <span className="inline-flex items-center gap-2 rounded-full border border-[#232738] bg-[#151826] px-4 py-2 font-mono text-xs text-[#9CA3AF]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#9CA3AF]/70" />
                         Upcoming Platform
                       </span>
                     )}
@@ -422,7 +422,7 @@ export default function Projects() {
         <AnimatePresence>
           {linkNotice && (
             <div
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#101A18]/80 backdrop-blur-md"
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#090A10]/80 backdrop-blur-md"
               onClick={() => setLinkNotice(null)}
             >
               <motion.div
@@ -430,25 +430,25 @@ export default function Projects() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 onClick={(e) => e.stopPropagation()}
-                className="relative w-full max-w-md rounded-2xl border border-[#34443B] bg-[#141F1C] p-6 shadow-glass text-left"
+                className="relative w-full max-w-md rounded-2xl border border-[#232738] bg-[#10121C] p-6 shadow-glass text-left"
               >
-                <div className="flex items-center justify-between pb-3 border-b border-[#29382F]">
-                  <span className="font-mono text-xs text-[#91A99A] uppercase tracking-wider">
+                <div className="flex items-center justify-between pb-3 border-b border-[#1C2030]">
+                  <span className="font-mono text-xs text-[#FF884B] uppercase tracking-wider">
                     {linkNotice.type === 'live' ? 'Deployment Status' : 'Repository Status'}
                   </span>
                   <button
                     type="button"
                     onClick={() => setLinkNotice(null)}
-                    className="p-1 rounded-full btn-icon text-[#A9B2AA] hover:text-[#E8E5DC]"
+                    className="p-1 rounded-full btn-icon text-[#9CA3AF] hover:text-[#F9FAFB]"
                     aria-label="Close status notice"
                   >
                     <X size={15} />
                   </button>
                 </div>
-                <h4 className="mt-3 font-editorial text-lg font-bold text-[#E8E5DC]">
+                <h4 className="mt-3 font-editorial text-lg font-bold text-[#F9FAFB]">
                   {linkNotice.projectTitle}
                 </h4>
-                <p className="mt-2 text-xs sm:text-sm text-[#A9B2AA] font-display leading-relaxed">
+                <p className="mt-2 text-xs sm:text-sm text-[#9CA3AF] font-display leading-relaxed">
                   {linkNotice.message}
                 </p>
                 <div className="mt-5 text-right">
@@ -466,11 +466,11 @@ export default function Projects() {
         </AnimatePresence>
 
         {/* Collaboration Prompt */}
-        <div className="mt-16 sm:mt-24 rounded-3xl card-glow-border bg-[#1C2925] border border-[#34443B] p-8 sm:p-12 text-center backdrop-blur-xl">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#91A99A]">
+        <div className="mt-16 sm:mt-24 rounded-3xl card-glow-border bg-[#151826] border border-[#232738] p-8 sm:p-12 text-center backdrop-blur-xl">
+          <span className="font-mono text-xs uppercase tracking-widest text-[#FF884B]">
             LOOKING FOR CUSTOM ENGINEERING?
           </span>
-          <h3 className="mt-3 font-editorial text-2xl sm:text-3xl md:text-4xl font-bold text-[#E8E5DC]">
+          <h3 className="mt-3 font-editorial text-2xl sm:text-3xl md:text-4xl font-bold text-[#F9FAFB]">
             Have a specialized web application or AI challenge?
           </h3>
           <div className="mt-6">

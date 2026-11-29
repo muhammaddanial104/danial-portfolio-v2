@@ -268,14 +268,14 @@ export default function DanialAIChatbot() {
       // Markdown Headings
       if (line.startsWith('### ')) {
         return (
-          <h4 key={lineIdx} className="font-editorial text-xs sm:text-sm font-bold text-[#91A99A] mt-2.5 mb-1">
+          <h4 key={lineIdx} className="font-editorial text-xs sm:text-sm font-bold text-[#FF884B] mt-2.5 mb-1">
             {line.replace('### ', '')}
           </h4>
         )
       }
       if (line.startsWith('## ') || line.startsWith('# ')) {
         return (
-          <h3 key={lineIdx} className="font-editorial text-sm sm:text-base font-bold text-[#E8E5DC] mt-3 mb-1">
+          <h3 key={lineIdx} className="font-editorial text-sm sm:text-base font-bold text-[#F9FAFB] mt-3 mb-1">
             {line.replace(/^#+ /, '')}
           </h3>
         )
@@ -284,7 +284,7 @@ export default function DanialAIChatbot() {
       // Blockquotes
       if (line.startsWith('> ')) {
         return (
-          <blockquote key={lineIdx} className="border-l-2 border-[#91A99A]/60 pl-2.5 my-1.5 font-display text-[11px] text-[#A9B2AA] italic">
+          <blockquote key={lineIdx} className="border-l-2 border-[#FF5757]/60 pl-2.5 my-1.5 font-display text-[11px] text-[#9CA3AF] italic">
             {line.replace('> ', '')}
           </blockquote>
         )
@@ -299,7 +299,7 @@ export default function DanialAIChatbot() {
       const renderedContent = parts.map((part, pIdx) => {
         if (part.startsWith('**') && part.endsWith('**')) {
           return (
-            <strong key={pIdx} className="text-[#E8E5DC] font-semibold">
+            <strong key={pIdx} className="text-[#F9FAFB] font-semibold">
               {part.slice(2, -2)}
             </strong>
           )
@@ -313,7 +313,7 @@ export default function DanialAIChatbot() {
               href={linkUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#91A99A] underline hover:text-[#E8E5DC] inline-flex items-center gap-0.5"
+              className="text-[#FF884B] underline hover:text-[#F9FAFB] inline-flex items-center gap-0.5"
             >
               {linkText}
               <ArrowUpRight className="w-2.5 h-2.5 inline" />
@@ -330,7 +330,7 @@ export default function DanialAIChatbot() {
             isBullet ? 'flex items-start gap-1.5 pl-1.5 my-0.5' : ''
           }`}
         >
-          {isBullet && <span className="text-[#91A99A] select-none">•</span>}
+          {isBullet && <span className="text-[#FF5757] select-none">•</span>}
           <span className="flex-1">{renderedContent}</span>
         </span>
       )
@@ -348,15 +348,15 @@ export default function DanialAIChatbot() {
               initial={{ opacity: 0, x: 20, scale: 0.9 }}
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, scale: 0.8 }}
-              className="relative hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full glass-panel border border-[#34443B] shadow-glow-sm cursor-pointer"
+              className="relative hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full glass-panel border border-[#232738] shadow-glow-sm cursor-pointer"
               onClick={() => setIsOpen(true)}
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              <span className="font-display text-xs text-[#A9B2AA]">
-                Chat with <strong className="text-[#E8E5DC]">DANIAL AI</strong>
+              <span className="font-display text-xs text-[#9CA3AF]">
+                Chat with <strong className="text-[#F9FAFB]">DANIAL AI</strong>
               </span>
               <button
                 type="button"
@@ -364,7 +364,7 @@ export default function DanialAIChatbot() {
                   e.stopPropagation()
                   setShowTooltip(false)
                 }}
-                className="text-[#78877E] hover:text-[#E8E5DC] ml-1 p-0.5"
+                className="text-[#6B7280] hover:text-[#F9FAFB] ml-1 p-0.5"
                 title="Dismiss"
                 aria-label="Dismiss tooltip"
               >
@@ -380,23 +380,23 @@ export default function DanialAIChatbot() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => setIsOpen(!isOpen)}
-          className={`relative p-3 sm:p-3.5 rounded-full shadow-glow-sm transition-all duration-300 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#91A99A] ${
+          className={`relative p-3 sm:p-3.5 rounded-full shadow-glow-sm transition-all duration-300 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#FF5757] ${
             isOpen
-              ? 'bg-[#1C2925] text-[#91A99A] border border-[#34443B]'
-              : 'bg-[#91A99A] text-[#101A18] hover:bg-[#B2C5B5]'
+              ? 'bg-[#151826] text-[#FF884B] border border-[#232738]'
+              : 'bg-gradient-to-r from-[#FF5757] via-[#FF884B] to-[#A855F7] text-white shadow-[0_0_20px_rgba(255,87,87,0.4)] hover:brightness-110'
           }`}
           aria-label={isOpen ? 'Close Danial AI Chat' : 'Open Danial AI Chat'}
           aria-expanded={isOpen}
         >
           {isOpen ? (
-            <Minimize2 className="w-5 h-5 sm:w-6 sm:h-6 text-[#91A99A]" />
+            <Minimize2 className="w-5 h-5 sm:w-6 sm:h-6 text-[#FF884B]" />
           ) : (
             <>
               <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />
               {hasUnread && (
                 <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C18B62] opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#C18B62] border-2 border-[#101A18]"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF5757] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#FF5757] border-2 border-[#090A10]"></span>
                 </span>
               )}
             </>
@@ -412,31 +412,31 @@ export default function DanialAIChatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: 'spring', damping: 25, stiffness: 320 }}
-            className="fixed inset-x-2 bottom-20 sm:inset-auto sm:bottom-24 sm:right-6 z-50 sm:w-[440px] h-[82vh] max-h-[640px] flex flex-col rounded-2xl glass-panel border border-[#34443B] shadow-glass overflow-hidden bg-[#101A18]/98 backdrop-blur-2xl"
+            className="fixed inset-x-2 bottom-20 sm:inset-auto sm:bottom-24 sm:right-6 z-50 sm:w-[440px] h-[82vh] max-h-[640px] flex flex-col rounded-2xl glass-panel border border-[#232738] shadow-glass overflow-hidden bg-[#090A10]/98 backdrop-blur-2xl"
             role="dialog"
             aria-modal="true"
             aria-label="Danial AI Portfolio Representative Chat"
           >
             {/* Header */}
-            <div className="px-4 py-3 border-b border-[#34443B] bg-[#141F1C] flex items-center justify-between flex-shrink-0">
+            <div className="px-4 py-3 border-b border-[#232738] bg-[#10121C] flex items-center justify-between flex-shrink-0">
               <div className="flex items-center gap-2.5">
                 <div className="relative">
-                  <div className="w-9 h-9 rounded-full bg-[#25342E] border border-[#34443B] flex items-center justify-center text-[#91A99A] font-editorial font-bold shadow-glow-sm text-sm">
+                  <div className="w-9 h-9 rounded-full bg-[#1C2033] border border-[#232738] flex items-center justify-center text-[#FF5757] font-editorial font-bold shadow-glow-sm text-sm">
                     D®
                   </div>
-                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#141F1C]" title="Online"></span>
+                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#10121C]" title="Online"></span>
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h3 className="font-editorial font-bold text-sm text-[#E8E5DC] tracking-wide">
+                    <h3 className="font-editorial font-bold text-sm text-[#F9FAFB] tracking-wide">
                       DANIAL AI
                     </h3>
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#91A99A] fill-[#1C2925]" />
-                    <span className="rounded-full bg-[#1C2925] border border-[#34443B] px-1.5 py-0.2 font-mono text-[9px] text-[#91A99A] uppercase">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#FF5757] fill-[#151826]" />
+                    <span className="rounded-full bg-[#151826] border border-[#232738] px-1.5 py-0.2 font-mono text-[9px] text-[#FF884B] uppercase">
                       Agent
                     </span>
                   </div>
-                  <p className="font-mono text-[10px] text-[#78877E] flex items-center gap-1">
+                  <p className="font-mono text-[10px] text-[#6B7280] flex items-center gap-1">
                     Verified Portfolio Representative
                   </p>
                 </div>
@@ -446,7 +446,7 @@ export default function DanialAIChatbot() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="p-1.5 rounded-lg text-[#78877E] hover:text-[#E8E5DC] hover:bg-white/5 transition-colors"
+                  className="p-1.5 rounded-lg text-[#6B7280] hover:text-[#F9FAFB] hover:bg-white/5 transition-colors"
                   title="Reset Conversation"
                   aria-label="Reset Conversation"
                 >
@@ -455,7 +455,7 @@ export default function DanialAIChatbot() {
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="p-1.5 rounded-lg text-[#78877E] hover:text-[#E8E5DC] hover:bg-white/5 transition-colors"
+                  className="p-1.5 rounded-lg text-[#6B7280] hover:text-[#F9FAFB] hover:bg-white/5 transition-colors"
                   title="Close"
                   aria-label="Close Chat"
                 >
@@ -465,7 +465,7 @@ export default function DanialAIChatbot() {
             </div>
 
             {/* Quick WhatsApp Bar */}
-            <div className="px-3.5 py-1.5 bg-[#141F1C] border-b border-[#34443B] flex items-center justify-between flex-shrink-0">
+            <div className="px-3.5 py-1.5 bg-[#10121C] border-b border-[#232738] flex items-center justify-between flex-shrink-0">
               <div className="flex items-center gap-1.5 text-[11px] text-emerald-400 font-display">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 Direct WhatsApp Channel
@@ -488,7 +488,7 @@ export default function DanialAIChatbot() {
                     className={`flex gap-2 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                   >
                     {msg.role === 'assistant' && (
-                      <div className="w-6 h-6 rounded-full bg-[#1C2925] border border-[#34443B] flex items-center justify-center shrink-0 mt-0.5 text-[#91A99A]">
+                      <div className="w-6 h-6 rounded-full bg-[#151826] border border-[#232738] flex items-center justify-center shrink-0 mt-0.5 text-[#FF884B]">
                         <Bot className="w-3.5 h-3.5" />
                       </div>
                     )}
@@ -496,14 +496,14 @@ export default function DanialAIChatbot() {
                     <div
                       className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl leading-relaxed text-xs sm:text-sm ${
                         msg.role === 'user'
-                          ? 'bg-[#91A99A] text-[#101A18] rounded-tr-xs shadow-sm font-medium'
-                          : 'bg-[#141F1C] border border-[#34443B] text-[#E8E5DC] rounded-tl-xs'
+                          ? 'bg-gradient-to-r from-[#FF5757] to-[#FF884B] text-white rounded-tr-xs shadow-sm font-medium'
+                          : 'bg-[#10121C] border border-[#232738] text-[#F9FAFB] rounded-tl-xs'
                       }`}
                     >
                       {/* Tool Execution Tag */}
                       {msg.toolExecuted && (
-                        <div className="mb-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#1C2925] border border-[#34443B] text-[10px] font-mono text-[#91A99A]">
-                          <Terminal className="w-3 h-3 text-[#91A99A]" />
+                        <div className="mb-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#151826] border border-[#232738] text-[10px] font-mono text-[#FF884B]">
+                          <Terminal className="w-3 h-3 text-[#FF884B]" />
                           <span>Tool: {msg.toolExecuted.replace(/_/g, ' ')}</span>
                         </div>
                       )}
@@ -511,13 +511,13 @@ export default function DanialAIChatbot() {
                       {renderFormattedText(msg.content)}
 
                       {/* Message Footer Controls */}
-                      <div className="mt-2 pt-1.5 border-t border-[#29382F] flex items-center justify-between text-[10px] text-[#78877E] font-mono">
+                      <div className="mt-2 pt-1.5 border-t border-[#1C2030] flex items-center justify-between text-[10px] text-[#6B7280] font-mono">
                         <span>{msg.timestamp || ''}</span>
                         {msg.role === 'assistant' && (
                           <button
                             type="button"
                             onClick={() => handleCopyMessage(msg.id, msg.content)}
-                            className="hover:text-[#E8E5DC] flex items-center gap-1 transition-colors px-1 py-0.5 rounded"
+                            className="hover:text-[#F9FAFB] flex items-center gap-1 transition-colors px-1 py-0.5 rounded"
                             title="Copy reply"
                             aria-label="Copy reply"
                           >
@@ -538,7 +538,7 @@ export default function DanialAIChatbot() {
                     </div>
 
                     {msg.role === 'user' && (
-                      <div className="w-6 h-6 rounded-full bg-[#25342E] border border-[#34443B] flex items-center justify-center shrink-0 mt-0.5 text-[#91A99A]">
+                      <div className="w-6 h-6 rounded-full bg-[#1C2033] border border-[#232738] flex items-center justify-center shrink-0 mt-0.5 text-[#FF5757]">
                         <User className="w-3.5 h-3.5" />
                       </div>
                     )}
@@ -547,28 +547,28 @@ export default function DanialAIChatbot() {
                   {/* INTERACTIVE WIDGET: Project Recommendations */}
                   {msg.toolExecuted === 'project_recommendation' && msg.toolResult?.recommendations && (
                     <div className="ml-8 my-2 space-y-2">
-                      <div className="text-[11px] font-mono text-[#91A99A] uppercase tracking-wider flex items-center gap-1">
-                        <Layers className="w-3 h-3 text-[#91A99A]" />
+                      <div className="text-[11px] font-mono text-[#FF884B] uppercase tracking-wider flex items-center gap-1">
+                        <Layers className="w-3 h-3 text-[#FF884B]" />
                         <span>Recommended Works</span>
                       </div>
                       <div className="grid gap-2">
                         {msg.toolResult.recommendations.map((proj) => (
                           <div
                             key={proj.id}
-                            className="p-3 rounded-xl bg-[#1C2925] border border-[#34443B] hover:border-[#91A99A] transition-all text-xs"
+                            className="p-3 rounded-xl bg-[#151826] border border-[#232738] hover:border-[#FF5757] transition-all text-xs"
                           >
                             <div className="flex items-center justify-between">
-                              <span className="font-editorial font-bold text-[#E8E5DC] text-xs">{proj.title}</span>
+                              <span className="font-editorial font-bold text-[#F9FAFB] text-xs">{proj.title}</span>
                               <span className="text-[9px] font-mono px-2 py-0.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">
                                 {proj.status}
                               </span>
                             </div>
-                            <p className="mt-1 text-[11px] text-[#A9B2AA] line-clamp-2">
+                            <p className="mt-1 text-[11px] text-[#9CA3AF] line-clamp-2">
                               {proj.shortDesc || proj.description}
                             </p>
                             <div className="mt-2 flex flex-wrap items-center gap-1.5">
                               {proj.tech?.slice(0, 3).map((t) => (
-                                <span key={t} className="px-1.5 py-0.5 rounded bg-[#141F1C] border border-[#34443B] text-[9px] font-mono text-[#91A99A]">
+                                <span key={t} className="px-1.5 py-0.5 rounded bg-[#10121C] border border-[#232738] text-[9px] font-mono text-[#FF884B]">
                                   {t}
                                 </span>
                               ))}
@@ -577,7 +577,7 @@ export default function DanialAIChatbot() {
                                   href={proj.liveUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="ml-auto text-[10px] font-mono text-[#91A99A] hover:text-[#E8E5DC] flex items-center gap-1 underline"
+                                  className="ml-auto text-[10px] font-mono text-[#FF884B] hover:text-[#F9FAFB] flex items-center gap-1 underline"
                                 >
                                   Demo <ArrowUpRight className="w-2.5 h-2.5" />
                                 </a>
@@ -591,18 +591,18 @@ export default function DanialAIChatbot() {
 
                   {/* INTERACTIVE WIDGET: Project Brief Generator */}
                   {msg.toolExecuted === 'project_brief_generator' && msg.toolResult && (
-                    <div className="ml-8 my-2 p-3.5 rounded-xl bg-[#1C2925] border border-[#34443B] shadow-sm">
-                      <div className="flex items-center justify-between border-b border-[#29382F] pb-2 mb-2">
-                        <div className="flex items-center gap-1.5 text-xs font-editorial font-bold text-[#E8E5DC]">
-                          <FileText className="w-4 h-4 text-[#91A99A]" />
+                    <div className="ml-8 my-2 p-3.5 rounded-xl bg-[#151826] border border-[#232738] shadow-sm">
+                      <div className="flex items-center justify-between border-b border-[#1C2030] pb-2 mb-2">
+                        <div className="flex items-center gap-1.5 text-xs font-editorial font-bold text-[#F9FAFB]">
+                          <FileText className="w-4 h-4 text-[#FF5757]" />
                           <span>Structured Project Brief</span>
                         </div>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#25342E] border border-[#34443B] text-[#C18B62]">
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#1C2033] border border-[#232738] text-[#FF884B]">
                           {msg.toolResult.complexity || 'Moderate'}
                         </span>
                       </div>
 
-                      <p className="text-[11px] text-[#A9B2AA] font-display mb-3">
+                      <p className="text-[11px] text-[#9CA3AF] font-display mb-3">
                         {msg.toolResult.summary || 'Architecture brief ready for download or submission.'}
                       </p>
 
@@ -610,7 +610,7 @@ export default function DanialAIChatbot() {
                         <button
                           type="button"
                           onClick={() => handleCopyMessage(`brief-${msg.id}`, msg.toolResult.markdown)}
-                          className="px-2.5 py-1.5 rounded-lg bg-[#141F1C] border border-[#34443B] text-[11px] font-mono text-[#91A99A] hover:text-[#E8E5DC] hover:bg-[#25342E] flex items-center gap-1 transition-all"
+                          className="px-2.5 py-1.5 rounded-lg bg-[#10121C] border border-[#232738] text-[11px] font-mono text-[#FF884B] hover:text-[#F9FAFB] hover:bg-[#1C2033] flex items-center gap-1 transition-all"
                         >
                           <Copy className="w-3 h-3" />
                           <span>Copy Brief</span>
@@ -619,7 +619,7 @@ export default function DanialAIChatbot() {
                         <button
                           type="button"
                           onClick={() => handleDownloadBrief(msg.toolResult.markdown, msg.toolResult.title)}
-                          className="px-2.5 py-1.5 rounded-lg bg-[#141F1C] border border-[#34443B] text-[11px] font-mono text-[#91A99A] hover:text-[#E8E5DC] hover:bg-[#25342E] flex items-center gap-1 transition-all"
+                          className="px-2.5 py-1.5 rounded-lg bg-[#10121C] border border-[#232738] text-[11px] font-mono text-[#FF884B] hover:text-[#F9FAFB] hover:bg-[#1C2033] flex items-center gap-1 transition-all"
                         >
                           <Download className="w-3 h-3" />
                           <span>Download .md</span>
@@ -629,7 +629,7 @@ export default function DanialAIChatbot() {
                           type="button"
                           disabled={isSubmittingLead}
                           onClick={() => handleSubmitLeadFromChat(msg.toolResult)}
-                          className="ml-auto px-3 py-1.5 rounded-lg bg-[#91A99A] text-[#101A18] text-[11px] font-mono font-semibold hover:bg-[#B2C5B5] flex items-center gap-1 transition-all disabled:opacity-50"
+                          className="ml-auto px-3 py-1.5 rounded-lg btn-primary text-white text-[11px] font-mono font-semibold flex items-center gap-1 transition-all disabled:opacity-50"
                         >
                           <SendHorizontal className="w-3 h-3" />
                           <span>{isSubmittingLead ? 'Sending...' : 'Send to Danial'}</span>
@@ -649,14 +649,14 @@ export default function DanialAIChatbot() {
 
               {isLoading && (
                 <div className="flex gap-2 justify-start items-center">
-                  <div className="w-6 h-6 rounded-full bg-[#1C2925] border border-[#34443B] flex items-center justify-center shrink-0 text-[#91A99A]">
+                  <div className="w-6 h-6 rounded-full bg-[#151826] border border-[#232738] flex items-center justify-center shrink-0 text-[#FF884B]">
                     <Bot className="w-3.5 h-3.5" />
                   </div>
-                  <div className="bg-[#141F1C] border border-[#34443B] px-3.5 py-2 rounded-2xl rounded-tl-xs flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#91A99A] animate-pulse"></span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#B2C5B5] animate-pulse [animation-delay:200ms]"></span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C18B62] animate-pulse [animation-delay:400ms]"></span>
-                    <span className="text-[10px] font-mono text-[#78877E] ml-1.5">Danial AI thinking...</span>
+                  <div className="bg-[#10121C] border border-[#232738] px-3.5 py-2 rounded-2xl rounded-tl-xs flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF5757] animate-pulse"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF884B] animate-pulse [animation-delay:200ms]"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#A855F7] animate-pulse [animation-delay:400ms]"></span>
+                    <span className="text-[10px] font-mono text-[#6B7280] ml-1.5">Danial AI thinking...</span>
                   </div>
                 </div>
               )}
@@ -666,13 +666,13 @@ export default function DanialAIChatbot() {
 
             {/* Quick Action Chips */}
             {messages.length <= 3 && (
-              <div className="px-3 pb-2 pt-1 border-t border-[#34443B] flex flex-wrap gap-1.5 flex-shrink-0 bg-[#101A18]">
+              <div className="px-3 pb-2 pt-1 border-t border-[#232738] flex flex-wrap gap-1.5 flex-shrink-0 bg-[#090A10]">
                 {QUICK_ACTIONS.map((action, i) => (
                   <button
                     key={i}
                     type="button"
                     onClick={() => handleSend(action.prompt)}
-                    className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-[#141F1C] border border-[#34443B] text-[#91A99A] hover:bg-[#1C2925] hover:text-[#E8E5DC] hover:border-[#91A99A] transition-all text-left"
+                    className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-[#10121C] border border-[#232738] text-[#FF884B] hover:bg-[#151826] hover:text-[#F9FAFB] hover:border-[#FF5757] transition-all text-left"
                   >
                     {action.label}
                   </button>
@@ -686,7 +686,7 @@ export default function DanialAIChatbot() {
                 e.preventDefault()
                 handleSend()
               }}
-              className="p-3 border-t border-[#34443B] bg-[#141F1C] flex items-center gap-2 flex-shrink-0"
+              className="p-3 border-t border-[#232738] bg-[#10121C] flex items-center gap-2 flex-shrink-0"
             >
               <input
                 ref={inputRef}
@@ -695,12 +695,12 @@ export default function DanialAIChatbot() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about projects, skills, or generate a brief..."
                 disabled={isLoading}
-                className="flex-1 bg-[#101A18] border border-[#34443B] rounded-xl px-3.5 py-2 text-xs text-[#E8E5DC] placeholder:text-[#78877E] focus:outline-none focus:border-[#91A99A] focus:ring-1 focus:ring-[#91A99A] font-display transition-all disabled:opacity-50"
+                className="flex-1 bg-[#090A10] border border-[#232738] rounded-xl px-3.5 py-2 text-xs text-[#F9FAFB] placeholder:text-[#6B7280] focus:outline-none focus:border-[#FF5757] focus:ring-1 focus:ring-[#FF5757] font-display transition-all disabled:opacity-50"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isLoading}
-                className="p-2 sm:p-2.5 rounded-xl bg-[#91A99A] text-[#101A18] hover:bg-[#B2C5B5] disabled:opacity-40 disabled:cursor-not-allowed transition-all focus:outline-none focus:ring-2 focus:ring-[#91A99A]"
+                className="p-2 sm:p-2.5 rounded-xl btn-primary text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all focus:outline-none focus:ring-2 focus:ring-[#FF5757]"
                 title="Send message"
                 aria-label="Send message"
               >

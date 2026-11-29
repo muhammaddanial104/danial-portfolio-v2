@@ -157,10 +157,10 @@ export default function JourneyBackground({ opacity = 1, reducedMotion = false }
     () => ({
       uTime: { value: 0 },
       uOpacity: { value: opacity },
-      uColorObsidian: { value: new THREE.Color('#101A18') },
-      uColorViolet: { value: new THREE.Color('#141F1C') },
-      uColorNeonPurple: { value: new THREE.Color('#34443B') },
-      uColorPath: { value: new THREE.Color('#91A99A') },
+      uColorObsidian: { value: new THREE.Color('#090A10') },
+      uColorViolet: { value: new THREE.Color('#151826') },
+      uColorNeonPurple: { value: new THREE.Color('#A855F7') },
+      uColorPath: { value: new THREE.Color('#FF5757') },
     }),
     []
   )
@@ -206,13 +206,13 @@ export default function JourneyBackground({ opacity = 1, reducedMotion = false }
       <group position={[0.4, 3.2, -4.5]}>
         <mesh ref={celestialSphereRef}>
           <sphereGeometry args={[0.75, 32, 32]} />
-          <meshBasicMaterial color={new THREE.Color('#101A18')} />
+          <meshBasicMaterial color={new THREE.Color('#090A10')} />
         </mesh>
         {/* Luminous Atmospheric Halo Ring */}
         <mesh ref={haloRef} scale={[1.18, 1.18, 1.18]}>
           <ringGeometry args={[0.75, 0.95, 36]} />
           <meshBasicMaterial
-            color={new THREE.Color('#91A99A')}
+            color={new THREE.Color('#FF884B')}
             transparent={true}
             opacity={0.35 * opacity}
             depthWrite={false}

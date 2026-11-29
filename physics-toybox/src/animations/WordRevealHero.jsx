@@ -128,22 +128,22 @@ export default function WordRevealHero({ className = '', delay = 0.55 }) {
       className={`font-editorial font-extrabold leading-[0.9] tracking-[-0.04em] ${className}`}
     >
       <span className="block overflow-hidden py-1 whitespace-nowrap">
-        <span className="hero-word-reveal inline-block mr-[0.35em] text-[#E8E5DC]">I</span>
-        <span className="hero-word-reveal inline-block text-[#E8E5DC]">CREATE</span>
+        <span className="hero-word-reveal inline-block mr-[0.35em] text-[#F9FAFB]">I</span>
+        <span className="hero-word-reveal inline-block text-[#F9FAFB]">CREATE</span>
       </span>
 
       <span className="block overflow-hidden py-1">
-        <span className="hero-word-reveal inline-block bg-gradient-to-r from-[#91A99A] via-[#B2C5B5] to-[#E8E5DC] bg-clip-text text-transparent">
+        <span className="hero-word-reveal inline-block bg-gradient-to-r from-[#FF5757] via-[#FF884B] to-[#A855F7] bg-clip-text text-transparent">
           DIGITAL
         </span>
       </span>
 
       <span className="block overflow-hidden py-1">
-        <span className="relative inline-block text-[#E8E5DC] italic font-display font-medium">
-          <span className="hero-word-reveal inline-block text-[#E8E5DC]">WORLDS.</span>
+        <span className="relative inline-block text-[#F9FAFB] italic font-display font-medium">
+          <span className="hero-word-reveal inline-block text-[#F9FAFB]">WORLDS.</span>
           <span
             ref={lineUnderRef}
-            className="absolute -bottom-1 left-0 h-[3px] w-full origin-left bg-gradient-to-r from-[#91A99A] via-[#C18B62] to-transparent shadow-[0_0_12px_rgba(145,169,154,0.35)]"
+            className="absolute -bottom-1 left-0 h-[3px] w-full origin-left bg-gradient-to-r from-[#FF5757] via-[#FF884B] to-transparent shadow-[0_0_14px_rgba(255,87,87,0.5)]"
           />
         </span>
       </span>

@@ -182,11 +182,11 @@ export default function AboutBackground({ opacity = 1, reducedMotion = false }) 
       uTime: { value: 0 },
       uMouse: { value: new THREE.Vector2(0, 0) },
       uOpacity: { value: opacity },
-      uColorSky: { value: new THREE.Color('#101A18') },
-      uColorDarkViolet: { value: new THREE.Color('#141F1C') },
-      uColorElectricPurple: { value: new THREE.Color('#25342E') },
-      uColorLavender: { value: new THREE.Color('#91A99A') },
-      uColorLilac: { value: new THREE.Color('#E8E5DC') },
+      uColorSky: { value: new THREE.Color('#090A10') },
+      uColorDarkViolet: { value: new THREE.Color('#151826') },
+      uColorElectricPurple: { value: new THREE.Color('#1C2033') },
+      uColorLavender: { value: new THREE.Color('#FF5757') },
+      uColorLilac: { value: new THREE.Color('#FF884B') },
     }),
     []
   )
@@ -315,7 +315,7 @@ export default function AboutBackground({ opacity = 1, reducedMotion = false }) 
       {/* 3. Dark Mountain Ridge Silhouette along horizon */}
       <mesh ref={mountainsRef} geometry={mountainGeometry} position={[0, 0, -1.0]}>
         <meshBasicMaterial
-          color={new THREE.Color('#030208')}
+          color={new THREE.Color('#05060A')}
           transparent={true}
           opacity={0.96 * opacity}
           depthWrite={false}

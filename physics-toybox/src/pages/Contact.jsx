@@ -100,15 +100,15 @@ export default function Contact() {
     <PageTransition className="pt-28 pb-20 md:pt-36 md:pb-28">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-12 w-full text-center">
         {/* Eyebrow */}
-        <span className="font-mono text-xs uppercase tracking-widest text-[#91A99A] flex items-center justify-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#91A99A] animate-ping" />
+        <span className="font-mono text-xs uppercase tracking-widest text-[#FF884B] flex items-center justify-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-[#FF5757] animate-ping" />
           <CharRevealLabel text="06 // INITIATE COLLABORATION" />
         </span>
 
         {/* Big Impact Headline */}
-        <h1 className="mt-5 font-editorial text-4xl sm:text-6xl md:text-8xl lg:text-9xl font-extrabold tracking-tight text-[#E8E5DC] leading-tight">
+        <h1 className="mt-5 font-editorial text-4xl sm:text-6xl md:text-8xl lg:text-9xl font-extrabold tracking-tight text-[#F9FAFB] leading-tight">
           HAVE AN IDEA? <br />
-          <span className="text-shimmer-forest">
+          <span className="text-shimmer-prism">
             LET'S MAKE IT REAL.
           </span>
         </h1>
@@ -116,7 +116,7 @@ export default function Contact() {
         <ScrollTextReveal
           text="Currently accepting selected commissions, full-time engineering opportunities, and custom AI & 3D interactive web projects."
           highlightWords={['commissions', 'engineering', 'ai', '3d', 'interactive']}
-          className="mx-auto mt-6 max-w-xl font-display text-sm sm:text-base md:text-xl text-[#A9B2AA]"
+          className="mx-auto mt-6 max-w-xl font-display text-sm sm:text-base md:text-xl text-[#9CA3AF]"
         />
 
         {/* Primary Direct Contact Cards: WhatsApp & Email */}
@@ -126,33 +126,33 @@ export default function Contact() {
             href="https://wa.me/923137525862"
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative rounded-3xl card-glow-border bg-[#1C2925] p-6 sm:p-8 backdrop-blur-2xl shadow-glass transition-all duration-300 hover:shadow-[0_0_25px_rgba(16,185,129,0.2)] hover:-translate-y-1 block focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+            className="group relative rounded-3xl card-glow-border bg-[#151826] p-6 sm:p-8 backdrop-blur-2xl shadow-glass transition-all duration-300 hover:shadow-[0_0_25px_rgba(16,185,129,0.2)] hover:-translate-y-1 block focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#141F1C] border border-[#34443B] text-emerald-400 group-hover:scale-110 transition-transform">
+                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#10121C] border border-[#232738] text-emerald-400 group-hover:scale-110 transition-transform">
                   <MessageCircle size={22} />
                 </div>
                 <div>
                   <span className="font-mono text-[10px] uppercase tracking-widest text-emerald-400 font-semibold block">
                     DIRECT MESSAGING
                   </span>
-                  <h3 className="font-editorial text-xl font-bold text-[#E8E5DC] group-hover:text-emerald-300 transition-colors">
+                  <h3 className="font-editorial text-xl font-bold text-[#F9FAFB] group-hover:text-emerald-300 transition-colors">
                     WhatsApp
                   </h3>
                 </div>
               </div>
               <ArrowUpRight
                 size={18}
-                className="text-[#78877E] group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                className="text-[#6B7280] group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
               />
             </div>
 
-            <p className="mt-5 font-mono text-base sm:text-lg text-[#E8E5DC] font-semibold tracking-wider">
+            <p className="mt-5 font-mono text-base sm:text-lg text-[#F9FAFB] font-semibold tracking-wider">
               +92 313 7525862
             </p>
 
-            <div className="mt-4 pt-3.5 border-t border-[#29382F] flex items-center justify-between font-mono text-[11px] text-[#78877E]">
+            <div className="mt-4 pt-3.5 border-t border-[#1C2030] flex items-center justify-between font-mono text-[11px] text-[#6B7280]">
               <span>Direct Messaging</span>
               <span className="text-emerald-400/90 flex items-center gap-1.5 font-medium">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
@@ -164,52 +164,52 @@ export default function Contact() {
           {/* Email Direct Card */}
           <a
             href="mailto:innocentdanial00@gmail.com"
-            className="group relative rounded-3xl card-glow-border bg-[#1C2925] p-6 sm:p-8 backdrop-blur-2xl shadow-glass transition-all duration-300 hover:shadow-[0_0_25px_rgba(145,169,154,0.15)] hover:-translate-y-1 block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91A99A]"
+            className="group relative rounded-3xl card-glow-border bg-[#151826] p-6 sm:p-8 backdrop-blur-2xl shadow-glass transition-all duration-300 hover:shadow-[0_0_25px_rgba(255,87,87,0.18)] hover:-translate-y-1 block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5757]"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#141F1C] border border-[#34443B] text-[#91A99A] group-hover:scale-110 transition-transform">
+                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#10121C] border border-[#232738] text-[#FF5757] group-hover:scale-110 transition-transform">
                   <Mail size={22} />
                 </div>
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#91A99A] font-semibold block">
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#FF884B] font-semibold block">
                     OFFICIAL INQUIRY
                   </span>
-                  <h3 className="font-editorial text-xl font-bold text-[#E8E5DC] group-hover:text-[#B2C5B5] transition-colors">
+                  <h3 className="font-editorial text-xl font-bold text-[#F9FAFB] group-hover:text-[#FF884B] transition-colors">
                     Email
                   </h3>
                 </div>
               </div>
               <ArrowUpRight
                 size={18}
-                className="text-[#78877E] group-hover:text-[#91A99A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                className="text-[#6B7280] group-hover:text-[#FF5757] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
               />
             </div>
 
-            <p className="mt-5 font-mono text-xs sm:text-sm text-[#E8E5DC] font-medium tracking-wide break-all">
+            <p className="mt-5 font-mono text-xs sm:text-sm text-[#F9FAFB] font-medium tracking-wide break-all">
               innocentdanial00@gmail.com
             </p>
 
-            <div className="mt-4 pt-3.5 border-t border-[#29382F] flex items-center justify-between font-mono text-[11px] text-[#78877E]">
+            <div className="mt-4 pt-3.5 border-t border-[#1C2030] flex items-center justify-between font-mono text-[11px] text-[#6B7280]">
               <span>Client Projects & Inquiries</span>
-              <span className="text-[#91A99A] font-medium">Available for collaboration</span>
+              <span className="text-[#FF884B] font-medium">Available for collaboration</span>
             </div>
           </a>
         </div>
 
         {/* Interactive Direct Project Inquiry Form */}
         <div className="mt-12 max-w-3xl mx-auto text-left">
-          <div className="rounded-3xl card-glow-border bg-[#1C2925] p-6 sm:p-10 backdrop-blur-2xl shadow-glass">
-            <div className="flex items-center justify-between border-b border-[#29382F] pb-4 mb-6">
+          <div className="rounded-3xl card-glow-border bg-[#151826] p-6 sm:p-10 backdrop-blur-2xl shadow-glass">
+            <div className="flex items-center justify-between border-b border-[#1C2030] pb-4 mb-6">
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[#91A99A] font-semibold block">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-[#FF884B] font-semibold block">
                   PROJECT INQUIRY FORM
                 </span>
-                <h3 className="font-editorial text-2xl font-bold text-[#E8E5DC] mt-1">
+                <h3 className="font-editorial text-2xl font-bold text-[#F9FAFB] mt-1">
                   Send Project Requirements
                 </h3>
               </div>
-              <span className="font-mono text-[10px] text-[#91A99A] border border-[#34443B] bg-[#141F1C] px-2.5 py-1 rounded-full">
+              <span className="font-mono text-[10px] text-[#FF884B] border border-[#232738] bg-[#10121C] px-2.5 py-1 rounded-full">
                 Encrypted & Direct
               </span>
             </div>
@@ -228,7 +228,7 @@ export default function Contact() {
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-mono text-xs uppercase tracking-wider text-[#A9B2AA] mb-1.5">
+                  <label className="block font-mono text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">
                     Your Name *
                   </label>
                   <input
@@ -237,12 +237,12 @@ export default function Contact() {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="e.g. Alex Mercer"
-                    className="w-full bg-[#141F1C] border border-[#34443B] rounded-xl px-4 py-3 text-sm text-[#E8E5DC] placeholder:text-[#78877E] focus:outline-none focus:border-[#91A99A] focus:ring-1 focus:ring-[#91A99A] transition-all"
+                    className="w-full bg-[#10121C] border border-[#232738] rounded-xl px-4 py-3 text-sm text-[#F9FAFB] placeholder:text-[#6B7280] focus:outline-none focus:border-[#FF5757] focus:ring-1 focus:ring-[#FF5757] transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-mono text-xs uppercase tracking-wider text-[#A9B2AA] mb-1.5">
+                  <label className="block font-mono text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">
                     Email Address *
                   </label>
                   <input
@@ -251,14 +251,14 @@ export default function Contact() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="alex@company.com"
-                    className="w-full bg-[#141F1C] border border-[#34443B] rounded-xl px-4 py-3 text-sm text-[#E8E5DC] placeholder:text-[#78877E] focus:outline-none focus:border-[#91A99A] focus:ring-1 focus:ring-[#91A99A] transition-all"
+                    className="w-full bg-[#10121C] border border-[#232738] rounded-xl px-4 py-3 text-sm text-[#F9FAFB] placeholder:text-[#6B7280] focus:outline-none focus:border-[#FF5757] focus:ring-1 focus:ring-[#FF5757] transition-all"
                   />
                 </div>
               </div>
 
               <div className="grid sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block font-mono text-xs uppercase tracking-wider text-[#A9B2AA] mb-1.5">
+                  <label className="block font-mono text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">
                     Company / Organization
                   </label>
                   <input
@@ -266,18 +266,18 @@ export default function Contact() {
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                     placeholder="Startup / Studio"
-                    className="w-full bg-[#141F1C] border border-[#34443B] rounded-xl px-4 py-3 text-sm text-[#E8E5DC] placeholder:text-[#78877E] focus:outline-none focus:border-[#91A99A] focus:ring-1 focus:ring-[#91A99A] transition-all"
+                    className="w-full bg-[#10121C] border border-[#232738] rounded-xl px-4 py-3 text-sm text-[#F9FAFB] placeholder:text-[#6B7280] focus:outline-none focus:border-[#FF5757] focus:ring-1 focus:ring-[#FF5757] transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-mono text-xs uppercase tracking-wider text-[#A9B2AA] mb-1.5">
+                  <label className="block font-mono text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">
                     Project Type
                   </label>
                   <select
                     value={formData.projectType}
                     onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                    className="w-full bg-[#141F1C] border border-[#34443B] rounded-xl px-4 py-3 text-sm text-[#E8E5DC] focus:outline-none focus:border-[#91A99A] focus:ring-1 focus:ring-[#91A99A] transition-all"
+                    className="w-full bg-[#10121C] border border-[#232738] rounded-xl px-4 py-3 text-sm text-[#F9FAFB] focus:outline-none focus:border-[#FF5757] focus:ring-1 focus:ring-[#FF5757] transition-all"
                   >
                     <option value="AI Engineering & Automation">AI Engineering & Automation</option>
                     <option value="Full-Stack MERN Platform">Full-Stack MERN Platform</option>
@@ -289,13 +289,13 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label className="block font-mono text-xs uppercase tracking-wider text-[#A9B2AA] mb-1.5">
+                  <label className="block font-mono text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">
                     Target Timeline
                   </label>
                   <select
                     value={formData.timeline}
                     onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                    className="w-full bg-[#141F1C] border border-[#34443B] rounded-xl px-4 py-3 text-sm text-[#E8E5DC] focus:outline-none focus:border-[#91A99A] focus:ring-1 focus:ring-[#91A99A] transition-all"
+                    className="w-full bg-[#10121C] border border-[#232738] rounded-xl px-4 py-3 text-sm text-[#F9FAFB] focus:outline-none focus:border-[#FF5757] focus:ring-1 focus:ring-[#FF5757] transition-all"
                   >
                     <option value="Immediate (1-2 weeks)">Immediate (1-2 weeks)</option>
                     <option value="Within 1 Month">Within 1 Month</option>
@@ -306,7 +306,7 @@ export default function Contact() {
               </div>
 
               <div>
-                <label className="block font-mono text-xs uppercase tracking-wider text-[#A9B2AA] mb-1.5">
+                <label className="block font-mono text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">
                   Project Description & Key Requirements *
                 </label>
                 <textarea
@@ -315,7 +315,7 @@ export default function Contact() {
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Outline the problem to solve, required integrations, user workflows, or specific technologies..."
-                  className="w-full bg-[#141F1C] border border-[#34443B] rounded-xl px-4 py-3 text-sm text-[#E8E5DC] placeholder:text-[#78877E] focus:outline-none focus:border-[#91A99A] focus:ring-1 focus:ring-[#91A99A] transition-all font-display"
+                  className="w-full bg-[#10121C] border border-[#232738] rounded-xl px-4 py-3 text-sm text-[#F9FAFB] placeholder:text-[#6B7280] focus:outline-none focus:border-[#FF5757] focus:ring-1 focus:ring-[#FF5757] transition-all font-display"
                 />
               </div>
 
@@ -356,8 +356,8 @@ export default function Contact() {
 
         {/* Social & Developer Channels 4-Card Responsive Grid */}
         <div className="mt-12 max-w-3xl mx-auto">
-          <div className="font-mono text-[10px] uppercase tracking-widest text-[#78877E] text-center sm:text-left mb-3.5 flex items-center justify-center sm:justify-start gap-2">
-            <Sparkles size={12} className="text-[#91A99A]" />
+          <div className="font-mono text-[10px] uppercase tracking-widest text-[#6B7280] text-center sm:text-left mb-3.5 flex items-center justify-center sm:justify-start gap-2">
+            <Sparkles size={12} className="text-[#FF884B]" />
             <span>SOCIAL & DEVELOPER CHANNELS</span>
           </div>
 
@@ -367,16 +367,16 @@ export default function Contact() {
               href="https://github.com/muhammaddanial104/danial-tech"
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-2xl card-glow-border bg-[#1C2925] p-4 sm:p-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91A99A] block"
+              className="group rounded-2xl card-glow-border bg-[#151826] p-4 sm:p-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5757] block"
             >
-              <div className="flex items-center justify-between text-[#91A99A]">
-                <Github size={20} className="group-hover:text-[#E8E5DC] transition-colors" />
-                <ArrowUpRight size={13} className="text-[#78877E] group-hover:text-[#E8E5DC] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              <div className="flex items-center justify-between text-[#FF884B]">
+                <Github size={20} className="group-hover:text-[#F9FAFB] transition-colors" />
+                <ArrowUpRight size={13} className="text-[#6B7280] group-hover:text-[#F9FAFB] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </div>
-              <h4 className="mt-3 font-editorial text-base sm:text-lg font-bold text-[#E8E5DC] group-hover:text-[#B2C5B5] transition-colors">
+              <h4 className="mt-3 font-editorial text-base sm:text-lg font-bold text-[#F9FAFB] group-hover:text-[#FF884B] transition-colors">
                 GitHub
               </h4>
-              <p className="mt-0.5 font-mono text-[10px] text-[#78877E] truncate">
+              <p className="mt-0.5 font-mono text-[10px] text-[#6B7280] truncate">
                 danial-tech
               </p>
             </a>
@@ -386,16 +386,16 @@ export default function Contact() {
               href="https://www.linkedin.com/in/muhammad-danial-2584b4432"
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-2xl card-glow-border bg-[#1C2925] p-4 sm:p-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91A99A] block"
+              className="group rounded-2xl card-glow-border bg-[#151826] p-4 sm:p-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5757] block"
             >
-              <div className="flex items-center justify-between text-[#91A99A]">
-                <Linkedin size={20} className="group-hover:text-[#E8E5DC] transition-colors" />
-                <ArrowUpRight size={13} className="text-[#78877E] group-hover:text-[#E8E5DC] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              <div className="flex items-center justify-between text-[#FF884B]">
+                <Linkedin size={20} className="group-hover:text-[#F9FAFB] transition-colors" />
+                <ArrowUpRight size={13} className="text-[#6B7280] group-hover:text-[#F9FAFB] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </div>
-              <h4 className="mt-3 font-editorial text-base sm:text-lg font-bold text-[#E8E5DC] group-hover:text-[#B2C5B5] transition-colors">
+              <h4 className="mt-3 font-editorial text-base sm:text-lg font-bold text-[#F9FAFB] group-hover:text-[#FF884B] transition-colors">
                 LinkedIn
               </h4>
-              <p className="mt-0.5 font-mono text-[10px] text-[#78877E] truncate">
+              <p className="mt-0.5 font-mono text-[10px] text-[#6B7280] truncate">
                 muhammad-danial
               </p>
             </a>
@@ -405,16 +405,16 @@ export default function Contact() {
               href="https://www.facebook.com/share/1CD8FQZmT6/"
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-2xl card-glow-border bg-[#1C2925] p-4 sm:p-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91A99A] block"
+              className="group rounded-2xl card-glow-border bg-[#151826] p-4 sm:p-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5757] block"
             >
-              <div className="flex items-center justify-between text-[#91A99A]">
-                <Facebook size={20} className="group-hover:text-[#E8E5DC] transition-colors" />
-                <ArrowUpRight size={13} className="text-[#78877E] group-hover:text-[#E8E5DC] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              <div className="flex items-center justify-between text-[#FF884B]">
+                <Facebook size={20} className="group-hover:text-[#F9FAFB] transition-colors" />
+                <ArrowUpRight size={13} className="text-[#6B7280] group-hover:text-[#F9FAFB] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </div>
-              <h4 className="mt-3 font-editorial text-base sm:text-lg font-bold text-[#E8E5DC] group-hover:text-[#B2C5B5] transition-colors">
+              <h4 className="mt-3 font-editorial text-base sm:text-lg font-bold text-[#F9FAFB] group-hover:text-[#FF884B] transition-colors">
                 Facebook
               </h4>
-              <p className="mt-0.5 font-mono text-[10px] text-[#78877E] truncate">
+              <p className="mt-0.5 font-mono text-[10px] text-[#6B7280] truncate">
                 Connect
               </p>
             </a>
@@ -424,16 +424,16 @@ export default function Contact() {
               href="https://www.instagram.com/muhammad_danial604?exln=amEzODdkdHZzcnVp"
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-2xl card-glow-border bg-[#1C2925] p-4 sm:p-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91A99A] block"
+              className="group rounded-2xl card-glow-border bg-[#151826] p-4 sm:p-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5757] block"
             >
-              <div className="flex items-center justify-between text-[#91A99A]">
-                <Instagram size={20} className="group-hover:text-[#E8E5DC] transition-colors" />
-                <ArrowUpRight size={13} className="text-[#78877E] group-hover:text-[#E8E5DC] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              <div className="flex items-center justify-between text-[#FF884B]">
+                <Instagram size={20} className="group-hover:text-[#F9FAFB] transition-colors" />
+                <ArrowUpRight size={13} className="text-[#6B7280] group-hover:text-[#F9FAFB] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </div>
-              <h4 className="mt-3 font-editorial text-base sm:text-lg font-bold text-[#E8E5DC] group-hover:text-[#B2C5B5] transition-colors">
+              <h4 className="mt-3 font-editorial text-base sm:text-lg font-bold text-[#F9FAFB] group-hover:text-[#FF884B] transition-colors">
                 Instagram
               </h4>
-              <p className="mt-0.5 font-mono text-[10px] text-[#78877E] truncate">
+              <p className="mt-0.5 font-mono text-[10px] text-[#6B7280] truncate">
                 @danial604
               </p>
             </a>
@@ -458,11 +458,11 @@ export default function Contact() {
           ].map((item, idx) => (
             <div
               key={idx}
-              className="rounded-2xl card-glow-border bg-[#1C2925] p-6 backdrop-blur-xl shadow-glass"
+              className="rounded-2xl card-glow-border bg-[#151826] p-6 backdrop-blur-xl shadow-glass"
             >
-              <div className="font-mono text-[10px] text-[#91A99A] uppercase">SERVICE // 0{idx + 1}</div>
-              <h3 className="mt-3 font-editorial text-lg font-bold text-[#E8E5DC]">{item.title}</h3>
-              <p className="mt-2 font-display text-xs sm:text-sm text-[#A9B2AA] leading-relaxed">
+              <div className="font-mono text-[10px] text-[#FF884B] uppercase">SERVICE // 0{idx + 1}</div>
+              <h3 className="mt-3 font-editorial text-lg font-bold text-[#F9FAFB]">{item.title}</h3>
+              <p className="mt-2 font-display text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
                 {item.desc}
               </p>
             </div>

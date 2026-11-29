@@ -241,11 +241,11 @@ export default function HomeBackground({ opacity = 1, reducedMotion = false }) {
       uMouseStrength: { value: 0 },
       uReducedMotion: { value: reducedMotion ? 1.0 : 0.0 },
       uGlobalOpacity: { value: opacity },
-      uColorObsidian: { value: new THREE.Color('#101A18') },
-      uColorDeepViolet: { value: new THREE.Color('#141F1C') },
-      uColorElectricPurple: { value: new THREE.Color('#25342E') },
-      uColorLavender: { value: new THREE.Color('#91A99A') },
-      uColorChrome: { value: new THREE.Color('#E8E5DC') },
+      uColorObsidian: { value: new THREE.Color('#090A10') },
+      uColorDeepViolet: { value: new THREE.Color('#151826') },
+      uColorElectricPurple: { value: new THREE.Color('#A855F7') },
+      uColorLavender: { value: new THREE.Color('#FF5757') },
+      uColorChrome: { value: new THREE.Color('#FF884B') },
     }),
     [reducedMotion]
   )

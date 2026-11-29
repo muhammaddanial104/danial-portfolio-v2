@@ -1,21 +1,22 @@
 /**
  * ============================================================================
- * DANIAL® — Tailwind CSS Design System: Midnight Forest Theme
+ * DANIAL® — Tailwind CSS Design System: Sunset Prism & Dark Velvet Theme
  * ============================================================================
  * 
  * CORE PALETTE:
- * - Main Background: #101A18
- * - Secondary Background: #141F1C
- * - Card Background: #1C2925
- * - Elevated Surface: #25342E
- * - Primary Text: #E8E5DC (Warm Ivory)
- * - Secondary Text: #A9B2AA (Soft Moss Grey)
- * - Muted Text: #78877E (Muted Forest Grey-Green)
- * - Primary Accent: #91A99A (Sage Green)
- * - Secondary Accent: #B2C5B5 (Light Sage)
- * - Premium Highlight: #C18B62 (Warm Copper)
- * - Borders: #34443B
- * - Subtle Divider: #29382F
+ * - Main Background: #090A10 (Deep Space Velvet)
+ * - Secondary Background: #10121C (Smoked Obsidian)
+ * - Card Background: #151826 (Deep Glass Surface)
+ * - Elevated Surface: #1C2033 (Elevated Panel)
+ * - Primary Text: #F9FAFB (Bright Silver White)
+ * - Secondary Text: #9CA3AF (Muted Steel)
+ * - Muted Text: #6B7280 (Deep Slate)
+ * - Primary Accent: #FF5757 (Neon Coral)
+ * - Secondary Accent: #FF884B (Sunset Orange)
+ * - Prism Accent: #A855F7 (Electric Violet)
+ * - Amber Highlight: #F59E0B (Golden Amber)
+ * - Borders: #232738
+ * - Subtle Divider: #1C2030
  */
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -23,44 +24,41 @@ export default {
   theme: {
     extend: {
       colors: {
-        forest: {
-          DEFAULT: '#101A18',
-          secondary: '#141F1C',
-          card: '#1C2925',
-          elevated: '#25342E',
-          border: '#34443B',
-          subtle: '#29382F',
+        velvet: {
+          DEFAULT: '#090A10',
+          secondary: '#10121C',
+          card: '#151826',
+          elevated: '#1C2033',
+          border: '#232738',
+          subtle: '#1C2030',
         },
-        sage: {
-          DEFAULT: '#91A99A',
-          light: '#B2C5B5',
-          dark: '#586E61',
+        prism: {
+          coral: '#FF5757',
+          orange: '#FF884B',
+          violet: '#A855F7',
+          amber: '#F59E0B',
+          rose: '#F43F5E',
         },
-        copper: {
-          DEFAULT: '#C18B62',
-          light: '#D39F78',
-          dark: '#A6734C',
+        steel: {
+          DEFAULT: '#F9FAFB',
+          secondary: '#9CA3AF',
+          muted: '#6B7280',
         },
-        ivory: {
-          DEFAULT: '#E8E5DC',
-          secondary: '#A9B2AA',
-          muted: '#78877E',
-        },
-        // Backward-compatible semantic mappings for existing component classes
+        // Semantic mappings for compatibility
         obsidian: {
-          DEFAULT: '#101A18',
-          darker: '#0B1311',
-          surface: '#141F1C',
-          card: '#1C2925',
-          border: '#34443B',
+          DEFAULT: '#090A10',
+          darker: '#06070B',
+          surface: '#10121C',
+          card: '#151826',
+          border: '#232738',
         },
         brand: {
-          violet: '#25342E',
-          purple: '#91A99A',
-          lavender: '#B2C5B5',
-          lilac: '#E8E5DC',
-          darkViolet: '#1C2925',
-          copper: '#C18B62',
+          violet: '#1C2033',
+          purple: '#FF5757',
+          lavender: '#FF884B',
+          lilac: '#F9FAFB',
+          darkViolet: '#151826',
+          copper: '#F59E0B',
         },
       },
       fontFamily: {
@@ -69,14 +67,15 @@ export default {
         mono: ['DM Mono', 'monospace'],
       },
       boxShadow: {
-        'glow-sm': '0 0 20px -3px rgba(145, 169, 154, 0.15)',
-        'glow-lg': '0 0 40px -5px rgba(145, 169, 154, 0.22)',
-        'glass': '0 8px 32px 0 rgba(10, 16, 14, 0.55)',
-        'forest-card': '0 4px 20px -2px rgba(16, 26, 24, 0.5)',
+        'glow-sm': '0 0 20px -3px rgba(255, 87, 87, 0.25)',
+        'glow-lg': '0 0 40px -5px rgba(255, 136, 75, 0.35)',
+        'glass': '0 8px 32px 0 rgba(9, 10, 16, 0.7)',
+        'velvet-card': '0 4px 20px -2px rgba(9, 10, 16, 0.6)',
       },
       backgroundImage: {
-        'radial-gradient-purple': 'radial-gradient(circle at 50% 0%, rgba(145, 169, 154, 0.08) 0%, transparent 70%)',
-        'purple-glow-mesh': 'radial-gradient(at 80% 20%, rgba(28, 41, 37, 0.4) 0px, transparent 50%), radial-gradient(at 20% 80%, rgba(37, 52, 46, 0.3) 0px, transparent 50%)',
+        'sunset-gradient': 'linear-gradient(135deg, #FF5757 0%, #FF884B 50%, #A855F7 100%)',
+        'radial-gradient-purple': 'radial-gradient(circle at 50% 0%, rgba(255, 87, 87, 0.12) 0%, transparent 70%)',
+        'purple-glow-mesh': 'radial-gradient(at 80% 20%, rgba(255, 87, 87, 0.15) 0px, transparent 50%), radial-gradient(at 20% 80%, rgba(168, 85, 247, 0.15) 0px, transparent 50%)',
       },
     },
   },

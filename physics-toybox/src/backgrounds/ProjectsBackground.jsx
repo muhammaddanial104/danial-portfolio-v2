@@ -111,11 +111,11 @@ export default function ProjectsBackground({ opacity = 1, reducedMotion = false 
     const sz = new Float32Array(CONSTELLATION_COUNT)
 
     const palette = [
-      new THREE.Color('#91A99A'), // Sage Green
-      new THREE.Color('#B2C5B5'), // Light Sage
-      new THREE.Color('#E8E5DC'), // Warm Ivory
-      new THREE.Color('#C18B62'), // Copper Highlight
-      new THREE.Color('#78877E'), // Muted Grey-Green
+      new THREE.Color('#FF5757'), // Neon Coral
+      new THREE.Color('#FF884B'), // Sunset Orange
+      new THREE.Color('#A855F7'), // Electric Violet
+      new THREE.Color('#F9FAFB'), // Bright Silver White
+      new THREE.Color('#F59E0B'), // Golden Amber
     ]
 
     for (let i = 0; i < CONSTELLATION_COUNT; i++) {
@@ -146,9 +146,9 @@ export default function ProjectsBackground({ opacity = 1, reducedMotion = false 
     const sz = new Float32Array(BG_STAR_COUNT)
 
     const palette = [
-      new THREE.Color('#34443B'),
-      new THREE.Color('#78877E'),
-      new THREE.Color('#91A99A'),
+      new THREE.Color('#232738'),
+      new THREE.Color('#6B7280'),
+      new THREE.Color('#A855F7'),
     ]
 
     for (let i = 0; i < BG_STAR_COUNT; i++) {
@@ -330,13 +330,13 @@ export default function ProjectsBackground({ opacity = 1, reducedMotion = false 
 
             const alpha = (1.0 - d / CONNECT_DISTANCE) * 0.42 * opacity
 
-            // Violet to lavender gradient line
-            lineColArr[lIdx] = 0.54 * alpha
-            lineColArr[lIdx + 1] = 0.36 * alpha
-            lineColArr[lIdx + 2] = 0.96 * alpha
-            lineColArr[lIdx + 3] = 0.75 * alpha
-            lineColArr[lIdx + 4] = 0.65 * alpha
-            lineColArr[lIdx + 5] = 0.98 * alpha
+            // Sunset Coral to Orange gradient line
+            lineColArr[lIdx] = 1.0 * alpha
+            lineColArr[lIdx + 1] = 0.34 * alpha
+            lineColArr[lIdx + 2] = 0.34 * alpha
+            lineColArr[lIdx + 3] = 1.0 * alpha
+            lineColArr[lIdx + 4] = 0.53 * alpha
+            lineColArr[lIdx + 5] = 0.29 * alpha
 
             // Record pair indices for instant sync on interleaved frames
             pairs[lineIdx * 2] = i

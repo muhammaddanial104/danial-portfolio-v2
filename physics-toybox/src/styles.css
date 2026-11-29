@@ -8,63 +8,64 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  /* Official Midnight Forest Design Tokens */
-  --bg-primary: #101A18;
-  --bg-secondary: #141F1C;
-  --bg-card: #1C2925;
-  --bg-elevated: #25342E;
+  /* Official Sunset Prism & Dark Velvet Tokens */
+  --bg-primary: #090A10;
+  --bg-secondary: #10121C;
+  --bg-card: #151826;
+  --bg-elevated: #1C2033;
 
-  --text-primary: #E8E5DC;
-  --text-secondary: #A9B2AA;
-  --text-muted: #78877E;
+  --text-primary: #F9FAFB;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
 
-  --accent-primary: #91A99A;
-  --accent-secondary: #B2C5B5;
-  --accent-copper: #C18B62;
+  --accent-coral: #FF5757;
+  --accent-orange: #FF884B;
+  --accent-violet: #A855F7;
+  --accent-amber: #F59E0B;
 
-  --border-primary: #34443B;
-  --border-subtle: #29382F;
+  --border-primary: #232738;
+  --border-subtle: #1C2030;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #101A18;
-  color: #E8E5DC;
+  background-color: #090A10;
+  color: #F9FAFB;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   overflow-x: hidden;
-  background-color: #101A18;
-  color: #E8E5DC;
+  background-color: #090A10;
+  color: #F9FAFB;
 }
 
-/* Custom Midnight Forest Scrollbar */
+/* Custom Sunset Prism Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #101A18;
+  background: #090A10;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #25342E;
+  background: #1C2033;
   border-radius: 4px;
-  border: 1px solid #34443B;
+  border: 1px solid #232738;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #34443B;
+  background: #FF5757;
 }
 
-/* Midnight Forest Glassmorphism & Surface Utility */
+/* Glassmorphism & Surface Utility */
 .glass-panel {
-  background: rgba(28, 41, 37, 0.78);
+  background: rgba(21, 24, 38, 0.82);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid #34443B;
+  border: 1px solid #232738;
 }
 
 .glass-panel-hover {
@@ -72,28 +73,28 @@ body {
 }
 
 .glass-panel-hover:hover {
-  border-color: #91A99A;
-  box-shadow: 0 4px 24px -2px rgba(16, 26, 24, 0.6);
+  border-color: rgba(255, 87, 87, 0.5);
+  box-shadow: 0 4px 28px -2px rgba(255, 87, 87, 0.25);
   transform: translateY(-2px);
 }
 
-/* Animated Organic Sage & Warm Ivory Text Shimmer */
+/* Animated Holographic Sunset Prism Text Shimmer */
 .text-shimmer-violet,
-.text-shimmer-forest {
+.text-shimmer-forest,
+.text-shimmer-prism {
   background: linear-gradient(
     90deg,
-    #91A99A 0%,
-    #B2C5B5 25%,
-    #E8E5DC 50%,
-    #91A99A 75%,
-    #C18B62 88%,
-    #91A99A 100%
+    #FF5757 0%,
+    #FF884B 25%,
+    #F9FAFB 50%,
+    #A855F7 75%,
+    #FF5757 100%
   );
   background-size: 200% auto;
   color: transparent;
   -webkit-background-clip: text;
   background-clip: text;
-  animation: shimmerMove 8s linear infinite;
+  animation: shimmerMove 6s linear infinite;
 }
 
 @keyframes shimmerMove {
@@ -104,14 +105,14 @@ body {
 /* Kinetic scroll-fill text base */
 .kinetic-word {
   display: inline-block;
-  color: #78877E;
+  color: #6B7280;
   transition: color 0.15s ease, opacity 0.15s ease;
   will-change: color, opacity;
 }
 
 .kinetic-word-highlight {
   display: inline-block;
-  color: #78877E;
+  color: #6B7280;
   transition: color 0.15s ease, opacity 0.15s ease, text-shadow 0.2s ease;
   will-change: color, opacity, text-shadow;
 }
@@ -129,7 +130,7 @@ body {
   left: 0;
   width: 100%;
   height: 1.5px;
-  background: linear-gradient(90deg, #91A99A, #E8E5DC);
+  background: linear-gradient(90deg, #FF5757, #A855F7);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -145,37 +146,36 @@ canvas {
 }
 
 /* ============================================================================
-   DANIAL® — Midnight Forest Button System
-   Primary: Sage background (#91A99A) with Dark Forest text (#101A18)
-   Secondary: Forest surface (#141F1C) + Subtle Sage border (#34443B -> #91A99A) + Warm Ivory text
-   Icon: Forest surface (#1C2925) + Subtle border
+   DANIAL® — Sunset Prism Button System
+   Primary: Sunset Gradient (#FF5757 -> #FF884B -> #A855F7) with white text & glow
+   Secondary: Velvet Surface (#10121C) + #232738 border -> Hover Coral rim
    ============================================================================ */
 
-/* Primary Button: Sage (#91A99A) -> Light Sage (#B2C5B5) -> Forest text */
+/* Primary Button */
 .btn-primary {
-  background-color: #91A99A;
-  color: #101A18;
-  font-weight: 600;
+  background: linear-gradient(135deg, #FF5757 0%, #FF884B 50%, #A855F7 100%);
+  color: #FFFFFF;
+  font-weight: 700;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 2px 10px -2px rgba(16, 26, 24, 0.4);
+  box-shadow: 0 4px 20px -2px rgba(255, 87, 87, 0.35);
+  border: none;
 }
 
 .btn-primary:hover {
-  background-color: #B2C5B5;
-  color: #101A18;
-  box-shadow: 0 4px 18px -2px rgba(145, 169, 154, 0.28);
-  transform: translateY(-1px);
+  background: linear-gradient(135deg, #FF6B6B 0%, #FFA06A 50%, #B86BFC 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 28px -2px rgba(255, 87, 87, 0.5);
+  transform: translateY(-1.5px);
 }
 
 .btn-primary:active {
-  background-color: #73897B;
-  color: #101A18;
   transform: translateY(0);
+  box-shadow: 0 2px 10px -2px rgba(255, 87, 87, 0.3);
 }
 
 .btn-primary:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px #101A18, 0 0 0 4px #91A99A;
+  box-shadow: 0 0 0 2px #090A10, 0 0 0 4px #FF5757;
 }
 
 .btn-primary:disabled {
@@ -184,31 +184,31 @@ canvas {
   pointer-events: none;
 }
 
-/* Secondary Button: Dark Forest surface (#141F1C) + #34443B Border -> Hover #91A99A */
+/* Secondary Button */
 .btn-secondary {
-  background-color: #141F1C;
-  border: 1px solid #34443B;
-  color: #E8E5DC;
+  background-color: #10121C;
+  border: 1px solid #232738;
+  color: #F9FAFB;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-secondary:hover {
-  background-color: #1C2925;
-  border-color: #91A99A;
+  background-color: #151826;
+  border-color: rgba(255, 87, 87, 0.6);
   color: #FFFFFF;
-  box-shadow: 0 2px 14px -2px rgba(16, 26, 24, 0.5);
+  box-shadow: 0 4px 20px -2px rgba(255, 87, 87, 0.2);
   transform: translateY(-1px);
 }
 
 .btn-secondary:active {
-  background-color: #101A18;
-  border-color: #34443B;
+  background-color: #090A10;
+  border-color: #232738;
   transform: translateY(0);
 }
 
 .btn-secondary:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px #101A18, 0 0 0 4px #91A99A;
+  box-shadow: 0 0 0 2px #090A10, 0 0 0 4px #FF884B;
 }
 
 .btn-secondary:disabled {
@@ -219,56 +219,56 @@ canvas {
 
 /* Icon / Compact Action Button */
 .btn-icon {
-  background-color: #141F1C;
-  border: 1px solid #34443B;
-  color: #E8E5DC;
+  background-color: #10121C;
+  border: 1px solid #232738;
+  color: #F9FAFB;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-icon:hover {
-  background-color: #25342E;
-  border-color: #91A99A;
+  background-color: #151826;
+  border-color: #FF5757;
   color: #FFFFFF;
   transform: translateY(-1px);
+  box-shadow: 0 2px 12px -2px rgba(255, 87, 87, 0.3);
 }
 
 .btn-icon:active {
-  background-color: #101A18;
-  border-color: #34443B;
+  background-color: #090A10;
+  border-color: #232738;
   transform: translateY(0);
 }
 
 .btn-icon:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px #101A18, 0 0 0 4px #91A99A;
+  box-shadow: 0 0 0 2px #090A10, 0 0 0 4px #FF5757;
 }
 
-/* Copper Accent Button / Badge (Restrained premium highlight) */
+/* Copper / Amber Accent Button / Badge */
 .btn-copper {
-  background-color: #C18B62;
-  color: #101A18;
+  background-color: #FF884B;
+  color: #FFFFFF;
   font-weight: 600;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-copper:hover {
-  background-color: #D39F78;
-  box-shadow: 0 4px 18px -2px rgba(193, 139, 98, 0.3);
+  background-color: #FFA06A;
+  box-shadow: 0 4px 18px -2px rgba(255, 136, 75, 0.4);
 }
 
-/* Refined Subtle Midnight Forest Card Border */
+/* Card Glow Border */
 .card-glow-border {
   position: relative;
-  border: 1px solid #34443B;
+  border: 1px solid #232738;
   transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .card-glow-border:hover {
-  border-color: rgba(145, 169, 154, 0.5);
-  box-shadow: 0 6px 28px -4px rgba(16, 26, 24, 0.6);
+  border-color: rgba(255, 87, 87, 0.45);
+  box-shadow: 0 8px 32px -4px rgba(255, 87, 87, 0.16);
 }
 
-/* Stagger utilities maintained for compatibility */
 .card-glow-stagger {
   will-change: transform, border-color;
 }

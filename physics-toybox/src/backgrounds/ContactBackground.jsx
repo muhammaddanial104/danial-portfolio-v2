@@ -144,12 +144,12 @@ export default function ContactBackground({ opacity = 1, reducedMotion = false }
       pos[baseIdx + 4] = 2.4 + ((i * 3) % 4) * 0.5 // Variable height
       pos[baseIdx + 5] = z
 
-      col[baseIdx] = 0.57
-      col[baseIdx + 1] = 0.66
-      col[baseIdx + 2] = 0.60
-      col[baseIdx + 3] = 0.76
-      col[baseIdx + 4] = 0.55
-      col[baseIdx + 5] = 0.38
+      col[baseIdx] = 0.66
+      col[baseIdx + 1] = 0.33
+      col[baseIdx + 2] = 0.97
+      col[baseIdx + 3] = 1.00
+      col[baseIdx + 4] = 0.34
+      col[baseIdx + 5] = 0.34
     }
 
     const geo = new THREE.BufferGeometry()
@@ -177,9 +177,9 @@ export default function ContactBackground({ opacity = 1, reducedMotion = false }
     () => ({
       uTime: { value: 0 },
       uOpacity: { value: opacity },
-      uColorObsidian: { value: new THREE.Color('#101A18') },
-      uColorViolet: { value: new THREE.Color('#141F1C') },
-      uColorLavender: { value: new THREE.Color('#91A99A') },
+      uColorObsidian: { value: new THREE.Color('#090A10') },
+      uColorViolet: { value: new THREE.Color('#151826') },
+      uColorLavender: { value: new THREE.Color('#FF5757') },
     }),
     []
   )
@@ -252,7 +252,7 @@ export default function ContactBackground({ opacity = 1, reducedMotion = false }
           <mesh key={idx} rotation={[0, 0, (idx * Math.PI) / 6]}>
             <torusGeometry args={[radius, 0.022 + idx * 0.005, 16, 80]} />
             <meshBasicMaterial
-              color={idx === 0 ? new THREE.Color('#E8E5DC') : idx < 3 ? new THREE.Color('#91A99A') : idx < 5 ? new THREE.Color('#B2C5B5') : new THREE.Color('#C18B62')}
+              color={idx === 0 ? new THREE.Color('#F9FAFB') : idx < 3 ? new THREE.Color('#FF5757') : idx < 5 ? new THREE.Color('#FF884B') : new THREE.Color('#A855F7')}
               transparent={true}
               opacity={(0.85 - idx * 0.08) * opacity}
               depthWrite={false}
@@ -265,7 +265,7 @@ export default function ContactBackground({ opacity = 1, reducedMotion = false }
         <mesh position={[0, 0, -0.05]}>
           <circleGeometry args={[0.9, 48]} />
           <meshBasicMaterial
-            color={new THREE.Color('#91A99A')}
+            color={new THREE.Color('#FF5757')}
             transparent={true}
             opacity={0.3 * opacity}
             depthWrite={false}

@@ -26,21 +26,21 @@ export default function Journey() {
     <PageTransition className="pt-28 pb-20 md:pt-36 md:pb-28">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-12 w-full">
         {/* Editorial Eyebrow & Headline */}
-        <div className="border-b border-[#34443B] pb-8 mb-16">
-          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[#91A99A] mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#91A99A] animate-pulse" />
+        <div className="border-b border-[#232738] pb-8 mb-16">
+          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[#FF884B] mb-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#FF5757] animate-pulse" />
             <CharRevealLabel text="05 // CHRONOLOGICAL EVOLUTION" />
           </div>
-          <h1 className="font-editorial text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-[#E8E5DC] leading-tight">
-            MY <span className="text-shimmer-forest italic font-display">JOURNEY.</span>
+          <h1 className="font-editorial text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-[#F9FAFB] leading-tight">
+            MY <span className="text-shimmer-prism italic font-display">JOURNEY.</span>
           </h1>
-          <p className="mt-4 max-w-2xl font-display text-sm sm:text-base md:text-lg text-[#A9B2AA] leading-relaxed">
+          <p className="mt-4 max-w-2xl font-display text-sm sm:text-base md:text-lg text-[#9CA3AF] leading-relaxed">
             A chronological timeline documenting my career evolution from software engineering internship at ITS Gujrat and full-stack freelancing to applied AI engineering and automation.
           </p>
         </div>
 
         {/* Timeline Sequence */}
-        <div className="relative border-l border-[#34443B] pl-6 sm:pl-10 ml-4 sm:ml-8 space-y-12 sm:space-y-14">
+        <div className="relative border-l border-[#232738] pl-6 sm:pl-10 ml-4 sm:ml-8 space-y-12 sm:space-y-14">
           {journeyData.map((milestone, idx) => (
             <motion.div
               key={milestone.year}
@@ -50,38 +50,38 @@ export default function Journey() {
               className="relative"
             >
               {/* Perfectly Centered Glowing Timeline Node */}
-              <div className="absolute -left-[27px] sm:-left-[33px] top-1.5 grid h-7 w-7 sm:h-8 sm:w-8 place-items-center rounded-full border border-[#34443B] bg-[#101A18] shadow-glow-sm">
-                <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-[#91A99A] animate-pulse" />
+              <div className="absolute -left-[27px] sm:-left-[33px] top-1.5 grid h-7 w-7 sm:h-8 sm:w-8 place-items-center rounded-full border border-[#232738] bg-[#090A10] shadow-glow-sm">
+                <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-[#FF5757] animate-pulse shadow-[0_0_8px_#FF5757]" />
               </div>
 
               {/* Milestone Card */}
-              <div className="rounded-3xl card-glow-border bg-[#1C2925] p-6 sm:p-9 backdrop-blur-2xl shadow-glass transition-all duration-300 hover:shadow-[0_0_25px_rgba(145,169,154,0.15)]">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[#91A99A] font-mono text-xs">
-                  <span className="text-base sm:text-xl font-bold text-[#E8E5DC] font-editorial tracking-wider">
+              <div className="rounded-3xl card-glow-border bg-[#151826] p-6 sm:p-9 backdrop-blur-2xl shadow-glass transition-all duration-300 hover:shadow-[0_0_25px_rgba(255,87,87,0.18)]">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[#FF884B] font-mono text-xs">
+                  <span className="text-base sm:text-xl font-bold text-[#F9FAFB] font-editorial tracking-wider">
                     {milestone.year}
                   </span>
-                  <span className="rounded-full border border-[#34443B] bg-[#141F1C] px-3 py-0.5 text-[#91A99A] text-[10px]">
+                  <span className="rounded-full border border-[#232738] bg-[#10121C] px-3 py-0.5 text-[#FF884B] text-[10px]">
                     {milestone.subtitle}
                   </span>
                 </div>
 
-                <h2 className="mt-3 font-editorial text-xl sm:text-2xl md:text-3xl font-bold text-[#E8E5DC]">
+                <h2 className="mt-3 font-editorial text-xl sm:text-2xl md:text-3xl font-bold text-[#F9FAFB]">
                   {milestone.title}
                 </h2>
 
                 <ScrollTextReveal
                   text={milestone.description}
                   highlightWords={['intelligence', 'automation', 'agentic', 'workflow', 'freelancing', 'platforms', 'internship', 'mern', 'ecommerce', 'stripe']}
-                  className="mt-3 text-xs sm:text-sm md:text-base text-[#A9B2AA] font-display leading-relaxed"
+                  className="mt-3 text-xs sm:text-sm md:text-base text-[#9CA3AF] font-display leading-relaxed"
                 />
 
-                <div className="mt-6 pt-5 border-t border-[#29382F] space-y-2">
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#91A99A] font-semibold">
+                <div className="mt-6 pt-5 border-t border-[#1C2030] space-y-2">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#FF884B] font-semibold">
                     Key Achievements:
                   </span>
                   {milestone.milestones.map((item, mIdx) => (
-                    <div key={mIdx} className="flex items-start gap-2 text-xs sm:text-sm text-[#A9B2AA] font-display">
-                      <span className="text-[#91A99A] mt-0.5 text-xs">•</span>
+                    <div key={mIdx} className="flex items-start gap-2 text-xs sm:text-sm text-[#9CA3AF] font-display">
+                      <span className="text-[#FF5757] mt-0.5 text-xs">•</span>
                       <span>{item}</span>
                     </div>
                   ))}

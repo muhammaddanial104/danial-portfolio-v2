@@ -58,30 +58,30 @@ export default function Skills() {
     <PageTransition className="pt-28 pb-20 md:pt-36 md:pb-28">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-12 w-full">
         {/* Editorial Eyebrow & Headline */}
-        <div className="border-b border-[#34443B] pb-8 mb-12">
-          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[#91A99A] mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#91A99A] animate-pulse" />
+        <div className="border-b border-[#232738] pb-8 mb-12">
+          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[#FF884B] mb-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#FF5757] animate-pulse" />
             <CharRevealLabel text="04 // TECHNICAL PROFICIENCIES" />
           </div>
-          <h1 className="font-editorial text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-[#E8E5DC] leading-tight">
-            DIGITAL <span className="text-shimmer-forest italic font-display">INTELLIGENCE.</span>
+          <h1 className="font-editorial text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-[#F9FAFB] leading-tight">
+            DIGITAL <span className="text-shimmer-prism italic font-display">INTELLIGENCE.</span>
           </h1>
-          <p className="mt-4 max-w-2xl font-display text-sm sm:text-base md:text-lg text-[#A9B2AA] leading-relaxed">
+          <p className="mt-4 max-w-2xl font-display text-sm sm:text-base md:text-lg text-[#9CA3AF] leading-relaxed">
             {totalSkillsCount} core technologies structured across {skillsData.length} engineering disciplines — supporting full-stack web platforms, workflow automation, and structured interfaces.
           </p>
 
           {/* Capability Matrix Badges */}
-          <div className="mt-6 flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-[10px] uppercase tracking-wider text-[#A9B2AA]">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34443B] bg-[#141F1C] px-3 py-1 text-[#91A99A]">
-              <Sparkles size={12} className="text-[#91A99A]" />
+          <div className="mt-6 flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-[10px] uppercase tracking-wider text-[#9CA3AF]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#232738] bg-[#10121C] px-3 py-1 text-[#FF884B]">
+              <Sparkles size={12} className="text-[#FF884B]" />
               {skillsData.length} Engineering Domains
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34443B] bg-[#1C2925] px-3 py-1 text-[#A9B2AA]">
-              <Layers size={12} className="text-[#91A99A]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#232738] bg-[#151826] px-3 py-1 text-[#9CA3AF]">
+              <Layers size={12} className="text-[#FF884B]" />
               {totalSkillsCount} Core Technologies
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34443B] bg-[#1C2925] px-3 py-1 text-[#A9B2AA]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#91A99A]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#232738] bg-[#151826] px-3 py-1 text-[#9CA3AF]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FF5757]" />
               Full-Stack & Applied AI Focus
             </span>
           </div>
@@ -99,30 +99,30 @@ export default function Skills() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.08, duration: 0.5 }}
-                className={`rounded-3xl card-glow-border bg-[#1C2925] p-6 sm:p-8 backdrop-blur-2xl shadow-glass flex flex-col justify-between transition-all duration-300 hover:shadow-[0_0_25px_rgba(145,169,154,0.15)] ${
+                className={`rounded-3xl card-glow-border bg-[#151826] p-6 sm:p-8 backdrop-blur-2xl shadow-glass flex flex-col justify-between transition-all duration-300 hover:shadow-[0_0_25px_rgba(255,87,87,0.18)] ${
                   isWide ? 'md:col-span-2 lg:col-span-2' : 'col-span-1'
                 }`}
               >
                 <div>
                   {/* Category Header */}
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2.5 text-[#91A99A] font-mono text-xs">
-                      <div className="p-2 rounded-xl bg-[#141F1C] border border-[#34443B] text-[#91A99A]">
+                    <div className="flex items-center gap-2.5 text-[#FF884B] font-mono text-xs">
+                      <div className="p-2 rounded-xl bg-[#10121C] border border-[#232738] text-[#FF884B]">
                         <IconComponent size={18} />
                       </div>
-                      <span className="font-semibold text-[#A9B2AA] tracking-wider">
+                      <span className="font-semibold text-[#9CA3AF] tracking-wider">
                         CLUSTER // {category.clusterId}
                       </span>
                     </div>
-                    <span className="font-mono text-[10px] text-[#78877E] uppercase tracking-widest">
+                    <span className="font-mono text-[10px] text-[#6B7280] uppercase tracking-widest">
                       {category.skills.length} {category.skills.length === 1 ? 'Skill' : 'Skills'}
                     </span>
                   </div>
 
-                  <h2 className="mt-5 font-editorial text-2xl sm:text-3xl font-bold text-[#E8E5DC]">
+                  <h2 className="mt-5 font-editorial text-2xl sm:text-3xl font-bold text-[#F9FAFB]">
                     {category.category}
                   </h2>
-                  <p className="mt-2.5 text-xs sm:text-sm text-[#A9B2AA] leading-relaxed font-display">
+                  <p className="mt-2.5 text-xs sm:text-sm text-[#9CA3AF] leading-relaxed font-display">
                     {category.description}
                   </p>
 
@@ -133,15 +133,15 @@ export default function Skills() {
                         key={skill.name}
                         className={`group flex items-center justify-between rounded-xl border px-3.5 py-2.5 transition-all duration-300 ${
                           skill.highlight
-                            ? 'border-[#34443B] bg-[#25342E] hover:border-[#91A99A] hover:bg-[#1C2925]'
-                            : 'border-[#29382F] bg-[#141F1C] hover:border-[#34443B]'
+                            ? 'border-[#232738] bg-[#1C2033] hover:border-[#FF5757] hover:bg-[#151826]'
+                            : 'border-[#1C2030] bg-[#10121C] hover:border-[#232738]'
                         }`}
                       >
-                        <span className={`font-mono text-xs sm:text-sm flex items-center gap-2 ${skill.highlight ? 'text-[#E8E5DC] font-medium' : 'text-[#A9B2AA]'}`}>
-                          <span className={`h-1.5 w-1.5 rounded-full ${skill.highlight ? 'bg-[#91A99A] shadow-[0_0_8px_#91A99A]' : 'bg-[#78877E]'} group-hover:scale-125 transition-transform`} />
+                        <span className={`font-mono text-xs sm:text-sm flex items-center gap-2 ${skill.highlight ? 'text-[#F9FAFB] font-medium' : 'text-[#9CA3AF]'}`}>
+                          <span className={`h-1.5 w-1.5 rounded-full ${skill.highlight ? 'bg-[#FF5757] shadow-[0_0_8px_#FF5757]' : 'bg-[#6B7280]'} group-hover:scale-125 transition-transform`} />
                           {skill.name}
                         </span>
-                        <span className="rounded-full border border-[#34443B] bg-[#141F1C] px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#A9B2AA] group-hover:text-[#E8E5DC] group-hover:border-[#91A99A] transition-colors">
+                        <span className="rounded-full border border-[#232738] bg-[#10121C] px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#9CA3AF] group-hover:text-[#F9FAFB] group-hover:border-[#FF5757] transition-colors">
                           Active
                         </span>
                       </div>
@@ -149,9 +149,9 @@ export default function Skills() {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#29382F] flex items-center justify-between font-mono text-[10px] text-[#78877E] uppercase tracking-widest">
+                <div className="mt-6 pt-4 border-t border-[#1C2030] flex items-center justify-between font-mono text-[10px] text-[#6B7280] uppercase tracking-widest">
                   <span>Domain // {category.category}</span>
-                  <span className="text-[#A9B2AA]">
+                  <span className="text-[#9CA3AF]">
                     {category.skills.length} {category.skills.length === 1 ? 'Technology' : 'Technologies'}
                   </span>
                 </div>
@@ -164,42 +164,42 @@ export default function Skills() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.5 }}
-            className="rounded-3xl card-glow-border bg-[#1C2925] border border-[#34443B] p-6 sm:p-8 backdrop-blur-2xl shadow-glass flex flex-col justify-between col-span-1"
+            className="rounded-3xl card-glow-border bg-[#151826] border border-[#232738] p-6 sm:p-8 backdrop-blur-2xl shadow-glass flex flex-col justify-between col-span-1"
           >
             <div>
-              <div className="flex items-center gap-2.5 text-[#91A99A] font-mono text-xs">
-                <div className="p-2 rounded-xl bg-[#25342E] border border-[#34443B] text-[#91A99A]">
+              <div className="flex items-center gap-2.5 text-[#FF884B] font-mono text-xs">
+                <div className="p-2 rounded-xl bg-[#1C2033] border border-[#232738] text-[#FF884B]">
                   <Sparkles size={18} />
                 </div>
-                <span className="font-semibold text-[#A9B2AA] tracking-wider">
+                <span className="font-semibold text-[#9CA3AF] tracking-wider">
                   DISCIPLINE // OVERVIEW
                 </span>
               </div>
 
-              <h2 className="mt-5 font-editorial text-2xl sm:text-3xl font-bold text-[#E8E5DC]">
+              <h2 className="mt-5 font-editorial text-2xl sm:text-3xl font-bold text-[#F9FAFB]">
                 Full-Stack Synergy
               </h2>
-              <p className="mt-2.5 text-xs sm:text-sm text-[#A9B2AA] leading-relaxed font-display">
+              <p className="mt-2.5 text-xs sm:text-sm text-[#9CA3AF] leading-relaxed font-display">
                 Connecting React, Next.js, and Node.js with Python scripting, database queries, and UI design to build functional modern web applications.
               </p>
 
               <div className="mt-6 space-y-2.5 font-mono text-xs">
-                <div className="flex items-center justify-between rounded-xl border border-[#34443B] bg-[#141F1C] px-3.5 py-2.5 text-[#A9B2AA]">
+                <div className="flex items-center justify-between rounded-xl border border-[#232738] bg-[#10121C] px-3.5 py-2.5 text-[#9CA3AF]">
                   <span>MERN Stack</span>
-                  <span className="text-[#E8E5DC] font-medium">Web Applications</span>
+                  <span className="text-[#F9FAFB] font-medium">Web Applications</span>
                 </div>
-                <div className="flex items-center justify-between rounded-xl border border-[#34443B] bg-[#141F1C] px-3.5 py-2.5 text-[#A9B2AA]">
+                <div className="flex items-center justify-between rounded-xl border border-[#232738] bg-[#10121C] px-3.5 py-2.5 text-[#9CA3AF]">
                   <span>AI & Automation</span>
-                  <span className="text-[#E8E5DC] font-medium">Workflow Integration</span>
+                  <span className="text-[#F9FAFB] font-medium">Workflow Integration</span>
                 </div>
-                <div className="flex items-center justify-between rounded-xl border border-[#34443B] bg-[#141F1C] px-3.5 py-2.5 text-[#A9B2AA]">
+                <div className="flex items-center justify-between rounded-xl border border-[#232738] bg-[#10121C] px-3.5 py-2.5 text-[#9CA3AF]">
                   <span>UI/UX Design</span>
-                  <span className="text-[#E8E5DC] font-medium">Interface Layouts</span>
+                  <span className="text-[#F9FAFB] font-medium">Interface Layouts</span>
                 </div>
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-[#34443B]">
+            <div className="mt-6 pt-4 border-t border-[#232738]">
               <MagneticButton
                 to="/projects"
                 className="w-full inline-flex items-center justify-center gap-2 rounded-xl py-2.5 font-mono text-xs uppercase tracking-wider btn-primary"

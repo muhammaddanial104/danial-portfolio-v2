@@ -89,7 +89,7 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full ${
         scrolled || isOpen
-          ? 'bg-[#101A18]/95 backdrop-blur-xl border-b border-[#34443B] py-3 sm:py-4 shadow-glass'
+          ? 'bg-[#090A10]/95 backdrop-blur-xl border-b border-[#232738] py-3 sm:py-4 shadow-glass'
           : 'bg-transparent py-4 sm:py-6'
       }`}
     >
@@ -97,7 +97,7 @@ export default function Navbar() {
         {/* Brand Logo */}
         <Link
           to="/"
-          className="group flex items-center gap-2.5 tracking-tight text-[#E8E5DC] transition-opacity hover:opacity-90 flex-shrink-0 min-h-[44px] min-w-[44px]"
+          className="group flex items-center gap-2.5 tracking-tight text-[#F9FAFB] transition-opacity hover:opacity-90 flex-shrink-0 min-h-[44px] min-w-[44px]"
           aria-label="DANIAL® Home"
         >
           <img
@@ -105,18 +105,18 @@ export default function Navbar() {
             alt="DANIAL® Icon"
             className="h-8 w-8 sm:h-9 sm:w-9 md:h-9 md:w-9 rounded-xl object-contain shadow-glow-sm transition-transform duration-300 group-hover:scale-105"
           />
-          <span className="font-editorial text-lg sm:text-xl font-bold tracking-wider text-[#E8E5DC]">
-            DANIAL<span className="text-[#91A99A] font-mono text-xs ml-0.5">®</span>
+          <span className="font-editorial text-lg sm:text-xl font-bold tracking-wider text-[#F9FAFB]">
+            DANIAL<span className="text-[#FF5757] font-mono text-xs ml-0.5">®</span>
           </span>
-          <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[#34443B] bg-[#141F1C] px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest text-[#91A99A]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#91A99A] animate-pulse" />
+          <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[#232738] bg-[#10121C] px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest text-[#FF884B]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#FF5757] animate-pulse" />
             Studio
           </span>
         </Link>
 
         {/* Desktop Navigation Links with Active Indicator */}
         <div className="hidden items-center gap-8 md:flex">
-          <div className="flex items-center gap-6 lg:gap-7 rounded-full border border-[#34443B] bg-[#141F1C]/80 px-6 py-2.5 backdrop-blur-md">
+          <div className="flex items-center gap-6 lg:gap-7 rounded-full border border-[#232738] bg-[#10121C]/80 px-6 py-2.5 backdrop-blur-md">
             {navLinks.map((link) => {
               const isActive =
                 link.path === '/'
@@ -129,15 +129,15 @@ export default function Navbar() {
                   to={link.path}
                   className={`relative font-mono text-xs uppercase tracking-widest transition-colors duration-200 py-1 ${
                     isActive
-                      ? 'text-[#E8E5DC] font-semibold'
-                      : 'text-[#A9B2AA] hover:text-[#E8E5DC]'
+                      ? 'text-[#F9FAFB] font-semibold'
+                      : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
                   }`}
                 >
                   {link.name}
                   {isActive && (
                     <motion.span
                       layoutId="activeNavIndicator"
-                      className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-[#91A99A] to-[#B2C5B5] rounded-full shadow-glow-sm"
+                      className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-[#FF5757] via-[#FF884B] to-[#A855F7] rounded-full shadow-glow-sm"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -167,7 +167,7 @@ export default function Navbar() {
             aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isOpen}
             aria-controls="mobile-navigation-menu"
-            className="grid h-11 w-11 place-items-center rounded-full btn-icon md:hidden flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-[#91A99A]"
+            className="grid h-11 w-11 place-items-center rounded-full btn-icon md:hidden flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-[#FF5757]"
           >
             {isOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -186,7 +186,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="absolute top-full left-0 right-0 h-[calc(100dvh-100%)] min-h-[calc(100vh-100%)] bg-[#101A18] border-t border-[#34443B] px-6 py-6 pb-12 overflow-y-auto flex flex-col justify-between md:hidden shadow-2xl"
+            className="absolute top-full left-0 right-0 h-[calc(100dvh-100%)] min-h-[calc(100vh-100%)] bg-[#090A10] border-t border-[#232738] px-6 py-6 pb-12 overflow-y-auto flex flex-col justify-between md:hidden shadow-2xl"
           >
             <div className="flex flex-col gap-2">
               {navLinks.map((link, idx) => {
@@ -205,26 +205,26 @@ export default function Navbar() {
                     <Link
                       to={link.path}
                       onClick={() => setIsOpen(false)}
-                      className={`flex items-center justify-between border-b border-[#29382F] py-3.5 font-editorial text-2xl font-bold tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91A99A] rounded-lg px-2 min-h-[48px] ${
-                        isActive ? 'text-[#E8E5DC] bg-[#1C2925]' : 'text-[#A9B2AA] hover:text-[#E8E5DC]'
+                      className={`flex items-center justify-between border-b border-[#1C2030] py-3.5 font-editorial text-2xl font-bold tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5757] rounded-lg px-2 min-h-[48px] ${
+                        isActive ? 'text-[#F9FAFB] bg-[#151826]' : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
                       }`}
                     >
                       <span className="flex items-center gap-2.5">
-                        {isActive && <span className="h-2 w-2 rounded-full bg-[#91A99A] shadow-[0_0_8px_#91A99A]" />}
+                        {isActive && <span className="h-2 w-2 rounded-full bg-[#FF5757] shadow-[0_0_8px_#FF5757]" />}
                         {link.name}
                       </span>
-                      <span className="font-mono text-xs text-[#91A99A]">0{idx + 1}</span>
+                      <span className="font-mono text-xs text-[#FF884B]">0{idx + 1}</span>
                     </Link>
                   </motion.div>
                 )
               })}
             </div>
 
-            <div className="pt-6 border-t border-[#34443B] mt-4">
+            <div className="pt-6 border-t border-[#232738] mt-4">
               <Link
                 to="/contact"
                 onClick={() => setIsOpen(false)}
-                className="flex w-full items-center justify-center gap-2 rounded-xl py-3.5 font-mono text-xs uppercase tracking-wider btn-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91A99A] min-h-[48px]"
+                className="flex w-full items-center justify-center gap-2 rounded-xl py-3.5 font-mono text-xs uppercase tracking-wider btn-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5757] min-h-[48px]"
               >
                 <span>Start a Project</span>
                 <ArrowUpRight size={15} />
