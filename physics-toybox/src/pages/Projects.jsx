@@ -125,7 +125,7 @@ export default function Projects() {
             CURATED <span className="text-shimmer-violet italic font-display">SYSTEMS.</span>
           </h1>
           <p className="mt-4 max-w-2xl font-display text-sm sm:text-base md:text-lg text-brand-lilac/75 leading-relaxed">
-            A curated portfolio of 10 full-stack applications, client-side web utilities, and AI system concepts. Built with focus on clean architecture, performance, and tactile elegance.
+            A curated portfolio of {projectsData.length} full-stack applications, interactive 3D WebGL experiences, and client-side web utilities. Built with focus on clean architecture, performance, and tactile elegance.
           </p>
 
           {/* Category Filter Tabs */}

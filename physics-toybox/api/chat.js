@@ -9,6 +9,7 @@ import {
   toolServiceDiscovery,
   toolLeadQualification,
   toolGenerateProjectBrief,
+  formatToolResultFallback,
 } from '../src/data/knowledgeBase.js';
 
 // In-memory rate limiting map: ip -> timestamps[]
@@ -149,7 +150,7 @@ function runOfflineAgent(query, conversationHistory = []) {
     let pType = 'Full-Stack Web & AI Application';
     if (q.includes('ai') || q.includes('saas') || q.includes('bot')) pType = 'AI SaaS & Automation Platform';
     else if (q.includes('ecommerce') || q.includes('store') || q.includes('shop')) pType = 'MERN E-Commerce Storefront';
-    else if (q.includes('3d') || q.includes('webgl')) pType = 'Interactive 3D Web Experience';
+    else if (q.includes('3d') || q.includes('webgl') || q.includes('three')) pType = 'Interactive 3D Web Experience';
     else if (q.includes('pdf') || q.includes('tool')) pType = 'Browser-Native Document Processing Tool';
 
     const briefResult = toolGenerateProjectBrief({
@@ -181,7 +182,12 @@ function runOfflineAgent(query, conversationHistory = []) {
     q.includes('danix') ||
     q.includes('pdf') ||
     q.includes('doctor') ||
-    q.includes('tool')
+    q.includes('tool') ||
+    q.includes('three') ||
+    q.includes('webgl') ||
+    q.includes('3d') ||
+    q.includes('physics') ||
+    q.includes('toybox')
   ) {
     const recResult = toolProjectRecommendation({ intent: q, description: q });
     const top = recResult.recommendations || [];
@@ -217,7 +223,9 @@ function runOfflineAgent(query, conversationHistory = []) {
     q.includes('typescript') ||
     q.includes('python') ||
     q.includes('node') ||
-    q.includes('three')
+    q.includes('three') ||
+    q.includes('webgl') ||
+    q.includes('3d')
   ) {
     const searchResult = toolPortfolioSearch(q);
     const skillsList = searchResult.skills.length > 0 ? searchResult.skills : [
@@ -346,6 +354,7 @@ STRICT FACTUAL POLICIES:
      * DevMaple (Completed): 38-in-1 browser-native developer tools with Babel AST & Express 5 (www.devmaple.com)
      * Danix Tools & Toolora (Completed): 50-in-1 client-side PDF suite with Tesseract.js OCR
      * ITS Gujrat (Completed): 6-month software engineering internship (March-Aug 2024) MERN e-commerce platforms with Stripe checkout
+     * 3D Physics Toybox Portfolio (Completed): High-performance WebGL 3D interactive portfolio with 6 procedural worlds, Three.js, and Rapier physics (https://danial-portfolio-v2.vercel.app/)
      * Doctor AI Tool (Upcoming): Medical triage & healthcare assistant
      * AI Hub (Under Development): All-in-one AI productivity platform
      * Real-Time Chat, AI Career Coach, AI Image Studio, Job Portal (Completed)
@@ -404,49 +413,69 @@ STRICT FACTUAL POLICIES:
 
           // Check if model triggered a tool call
           if (message?.tool_calls && message.tool_calls.length > 0) {
-            const toolCall = message.tool_calls[0];
-            const fnName = toolCall.function?.name;
-            let fnArgs = {};
-            try {
-              fnArgs = JSON.parse(toolCall.function?.arguments || '{}');
-            } catch (pErr) {
-              fnArgs = {};
-            }
+            const executedCalls = [];
+            const toolMessages = [...conversationMessages, message];
 
-            executedToolName = fnName;
-            executedToolResult = executeTool(fnName, fnArgs);
+            for (const toolCall of message.tool_calls) {
+              const fnName = toolCall.function?.name;
+              let fnArgs = {};
+              try {
+                fnArgs = JSON.parse(toolCall.function?.arguments || '{}');
+              } catch (pErr) {
+                fnArgs = {};
+              }
 
-            // Feed tool response back for final synthesis
-            const toolMessages = [
-              ...conversationMessages,
-              message,
-              {
+              const result = executeTool(fnName, fnArgs);
+              executedCalls.push({ name: fnName, result });
+              toolMessages.push({
                 role: 'tool',
                 tool_call_id: toolCall.id,
-                content: JSON.stringify(executedToolResult),
-              },
-            ];
+                content: JSON.stringify(result),
+              });
+            }
 
-            const secondRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                Authorization: `Bearer ${apiKey}`,
-              },
-              body: JSON.stringify({
-                model,
-                messages: toolMessages,
-                temperature: 0.3,
-                max_tokens: 700,
-              }),
-            });
+            executedToolName = executedCalls[0]?.name;
+            executedToolResult =
+              executedCalls.length === 1 ? executedCalls[0].result : executedCalls.map((c) => c.result);
 
-            if (secondRes.ok) {
-              const secondData = await secondRes.json();
-              reply = secondData.choices?.[0]?.message?.content || '';
-            } else {
-              // Fallback to text synthesis from tool result
-              reply = message.content || `I retrieved the relevant portfolio data for you.`;
+            let secondResOk = false;
+            try {
+              const secondRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Authorization: `Bearer ${apiKey}`,
+                },
+                body: JSON.stringify({
+                  model,
+                  messages: toolMessages,
+                  temperature: 0.3,
+                  max_tokens: 700,
+                }),
+              });
+
+              if (secondRes.ok) {
+                const secondData = await secondRes.json();
+                const candidate = secondData.choices?.[0]?.message?.content?.trim();
+                if (
+                  candidate &&
+                  candidate.length > 20 &&
+                  !candidate.toLowerCase().includes('i retrieved the relevant portfolio data')
+                ) {
+                  reply = candidate;
+                  secondResOk = true;
+                }
+              }
+            } catch (secondErr) {
+              console.warn(`Groq synthesis error for model ${model}:`, secondErr.message);
+            }
+
+            // Fallback to rich grounded structured text synthesis from tool results if second turn failed, timed out, or output was generic/invalid
+            if (!secondResOk || !reply) {
+              const fallbackSections = executedCalls.map((call) =>
+                formatToolResultFallback(call.name, call.result, latestUserMessage)
+              );
+              reply = fallbackSections.join('\n\n---\n\n');
             }
           } else {
             reply = message?.content || '';

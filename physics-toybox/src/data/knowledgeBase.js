@@ -184,9 +184,15 @@ export function toolPortfolioSearch(query) {
     return terms.some((term) => text.includes(term))
   })
 
+  const matchedEducation = terms.some((term) =>
+    ['education', 'degree', 'university', 'academic', 'college', 'robotics'].includes(term)
+  )
+    ? KNOWLEDGE_BASE.profile.education
+    : null
+
   return {
     query,
-    totalMatches: matchedProjects.length + matchedSkills.length + matchedFaqs.length,
+    totalMatches: matchedProjects.length + matchedSkills.length + matchedFaqs.length + (matchedEducation ? 1 : 0),
     projects: matchedProjects.map((p) => ({
       id: p.id,
       title: p.title,
@@ -198,6 +204,7 @@ export function toolPortfolioSearch(query) {
     })),
     skills: matchedSkills.slice(0, 8),
     faqs: matchedFaqs.slice(0, 3),
+    education: matchedEducation,
   }
 }
 
@@ -259,9 +266,19 @@ export function toolProjectRecommendation({ intent, industry, techStack, descrip
       }
     }
 
-    if (combined.includes('3d') || combined.includes('three') || combined.includes('webgl') || combined.includes('physics')) {
-      reasons.push('Featured in Danial\'s 3D Physics Toybox Portfolio with 6 procedural WebGL worlds and Rapier physics.')
-      score += 12
+    if (
+      combined.includes('3d') ||
+      combined.includes('three') ||
+      combined.includes('webgl') ||
+      combined.includes('physics') ||
+      combined.includes('shader') ||
+      combined.includes('canvas') ||
+      combined.includes('simulation')
+    ) {
+      if (project.id === 'physics-toybox-3d') {
+        score += 25
+        reasons.push('Demonstrates production Three.js, React Three Fiber, Rapier physics, and WebGL procedural shaders in Danial\'s 3D interactive portfolio.')
+      }
     }
 
     // Technology match
@@ -500,4 +517,129 @@ ${featuresList}
     markdown,
     summary: `${projectType} brief generated with estimated ${estimatedComplexity} complexity using ${suggestedTech}.`,
   }
+}
+
+/**
+ * Format structured tool output into a rich, informative, grounded fallback response
+ * used when the second-turn LLM synthesis fails, times out, or returns empty text.
+ */
+export function formatToolResultFallback(toolName, toolResult, query = '') {
+  if (!toolResult) {
+    return "I reviewed Danial's verified technical records. Muhammad Danial (DANIAL®) specializes in modern full-stack web applications, AI engineering (Agentic workflows, RAG), and interactive 3D WebGL experiences. Please specify what technical stack or project type you would like to explore.";
+  }
+
+  if (toolResult.error) {
+    return `The requested portfolio inquiry encountered a constraint: ${toolResult.error}. Please feel free to ask directly about Danial's projects, skills, or services.`;
+  }
+
+  // 1. Project Brief Generator
+  if (toolName === 'project_brief_generator') {
+    if (toolResult.markdown) {
+      return `Here is the structured **Project Brief** prepared from verified portfolio engineering standards:\n\n${toolResult.markdown}\n\n*Note: This architectural brief is a preliminary recommendation. You can copy, download (.md), or submit it directly to Danial.*`;
+    }
+    return `Project brief prepared: ${toolResult.summary || 'Architecture scoping complete.'}`;
+  }
+
+  // 2. Project Recommendation
+  if (toolName === 'project_recommendation') {
+    const recs = toolResult.recommendations || [];
+    if (recs.length > 0) {
+      let text = `Based on your requirements, here are the most relevant verified projects from Danial's portfolio:\n\n`;
+      recs.forEach((p, idx) => {
+        text += `**${idx + 1}. ${p.title}** (${p.tag || p.category})\n`;
+        text += `- **Status:** ${p.status}\n`;
+        text += `- **Tech Stack:** ${Array.isArray(p.tech) ? p.tech.slice(0, 6).join(', ') : 'React, TypeScript, Node.js'}\n`;
+        text += `- **Overview:** ${p.shortDesc || p.description}\n`;
+        if (p.liveUrl) {
+          text += `- **Live Platform:** [${p.liveUrl}](${p.liveUrl})\n`;
+        } else if (p.githubUrl) {
+          text += `- **Source Repository:** [${p.githubUrl}](${p.githubUrl})\n`;
+        } else if (p.repoStatus) {
+          text += `- **Deployment / Repository Status:** ${p.repoStatus}\n`;
+        }
+        if (p.matchRationale) {
+          text += `- *Match Rationale:* ${p.matchRationale}\n`;
+        }
+        text += `\n`;
+      });
+      text += `Would you like more architectural details on any of these, or should we draft a custom project brief for your build?`;
+      return text;
+    }
+  }
+
+  // 3. Portfolio Search
+  if (toolName === 'portfolio_search') {
+    const parts = [];
+
+    // Academic Education
+    if (toolResult.education) {
+      parts.push(
+        `**Academic Background:**\n- **${toolResult.education.degree}** from ${toolResult.education.institution}.\n  *Details:* ${toolResult.education.status}`
+      );
+    }
+
+    // Matching Projects
+    if (Array.isArray(toolResult.projects) && toolResult.projects.length > 0) {
+      let pText = `**Matching Projects:**\n`;
+      toolResult.projects.slice(0, 4).forEach((p) => {
+        pText += `- **${p.title}** (${p.status}) — ${p.shortDesc || ''}`;
+        if (p.liveUrl) pText += ` [Live Demo](${p.liveUrl})`;
+        pText += `\n`;
+      });
+      parts.push(pText);
+    }
+
+    // Matching Skills
+    if (Array.isArray(toolResult.skills) && toolResult.skills.length > 0) {
+      let sText = `**Related Skills & Proficiencies:**\n`;
+      toolResult.skills.slice(0, 8).forEach((s) => {
+        sText += `- **${s.name}** (${s.category})\n`;
+      });
+      parts.push(sText);
+    }
+
+    // Matching FAQs
+    if (Array.isArray(toolResult.faqs) && toolResult.faqs.length > 0) {
+      let fText = `**Verified Portfolio Information:**\n`;
+      toolResult.faqs.slice(0, 2).forEach((f) => {
+        fText += `- **${f.question}**\n  ${f.answer}\n`;
+      });
+      parts.push(fText);
+    }
+
+    if (parts.length > 0) {
+      return `Here is the verified information from Danial's portfolio regarding your inquiry:\n\n${parts.join('\n')}\nWould you like more details on any of these items?`;
+    }
+  }
+
+  // 4. Service Discovery
+  if (toolName === 'service_discovery') {
+    const s = toolResult.matchedService;
+    if (s) {
+      let text = `**Recommended Service: ${s.title}**\n\n`;
+      text += `${s.description}\n\n`;
+      text += `**Key Deliverables:**\n`;
+      s.deliverables?.forEach((d) => {
+        text += `- ${d}\n`;
+      });
+      text += `\n**Core Technologies:** ${s.technologies?.join(', ')}\n`;
+      text += `**Ideal For:** ${s.idealFor}\n\n`;
+      text += `Would you like to initiate a project inquiry or prepare a structured project brief for this?`;
+      return text;
+    }
+  }
+
+  // 5. Lead Qualification
+  if (toolName === 'lead_qualification') {
+    let text = `Thank you for sharing your project details.\n\n`;
+    if (toolResult.suggestedNextQuestion) {
+      text += `${toolResult.suggestedNextQuestion}\n\n`;
+    }
+    if (toolResult.isReadyForBrief) {
+      text += `We have enough preliminary details to compile an architectural Project Brief. Would you like me to generate that now?`;
+    }
+    return text;
+  }
+
+  return "I reviewed Danial's verified portfolio and engineering records. Muhammad Danial (DANIAL®) specializes in full-stack web development, Agentic AI architectures, Three.js 3D web experiences, and developer utilities. Feel free to ask about specific projects, technical proficiencies, or generating a project brief.";
 }

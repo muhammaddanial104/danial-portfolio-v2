@@ -1,5 +1,5 @@
 // Vercel Serverless Function: /api/contact
-// Secure lead delivery and project inquiry handler with rate limiting and validation
+// Secure lead delivery and project inquiry handler with rate limiting, validation, and privacy protection
 
 // In-memory rate limiting map: ip -> timestamps[]
 const rateLimitMap = new Map();
@@ -49,6 +49,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed. Use POST.' });
   }
 
+  const reqId = `lead_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
   const clientIp = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.socket?.remoteAddress || 'unknown';
 
   if (isRateLimited(clientIp)) {
@@ -62,6 +63,7 @@ export default async function handler(req, res) {
 
     // 1. Anti-spam honeypot verification
     if (body.website || body.confirm_email || body._honey) {
+      console.log('Honeypot intercepted automated inquiry:', { reqId });
       // Silently accept bots to prevent adaptation
       return res.status(200).json({ success: true, message: 'Inquiry received.' });
     }
@@ -164,11 +166,10 @@ ${cleanMessage.slice(0, 3000)}
           delivered = true;
           deliveryMethods.push('telegram_alert');
         } else {
-          const tgErr = await tgRes.text();
-          console.warn('Telegram notification failed:', tgErr);
+          console.warn('Telegram notification status non-200:', { reqId, status: tgRes.status });
         }
       } catch (tgEx) {
-        console.warn('Telegram send error:', tgEx.message);
+        console.warn('Telegram notification exception:', { reqId, error: tgEx.name || 'TelegramError' });
       }
     }
 
@@ -186,31 +187,41 @@ ${cleanMessage.slice(0, 3000)}
           deliveryMethods.push('webhook');
         }
       } catch (whEx) {
-        console.warn('Webhook lead delivery error:', whEx.message);
+        console.warn('Webhook lead delivery exception:', { reqId, error: whEx.name || 'WebhookError' });
       }
     }
 
-    // Safe fallback if external keys are not configured yet (e.g. local dev / preview):
-    // Log telemetry cleanly and inform visitor that their message is logged for Danial.
+    // Safe operational telemetry (zero PII: no names, emails, phones, or message text logged)
     if (!delivered) {
-      console.log('Lead successfully registered in serverless session (simulation/log):', {
-        name: cleanName,
-        email: cleanEmail,
-        projectType: cleanProjectType,
-        budget: cleanBudget,
-      });
       deliveryMethods.push('server_telemetry');
     }
+
+    console.log('[Contact Telemetry]', {
+      reqId,
+      timestamp: payload.submittedAt,
+      projectType: cleanProjectType || 'Custom Project',
+      hasCompany: Boolean(cleanCompany),
+      hasBudget: Boolean(cleanBudget),
+      hasTimeline: Boolean(cleanTimeline),
+      source,
+      delivered,
+      deliveryMethods,
+    });
 
     return res.status(200).json({
       success: true,
       delivered: true,
       deliveryMethods,
+      reqId,
       message:
         'Thank you! Your project details have been successfully received by Muhammad Danial. He will review your inquiry and follow up shortly.',
     });
   } catch (err) {
-    console.error('API /api/contact error:', err);
+    console.error('API /api/contact error:', {
+      reqId,
+      errorType: err.name || 'Error',
+      category: 'server_exception',
+    });
     return res.status(500).json({
       error: 'An unexpected error occurred while submitting your message. Please reach Danial directly via WhatsApp: +92 313 7525862 or Email: innocentdanial00@gmail.com.',
     });
