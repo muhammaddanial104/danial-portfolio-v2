@@ -1,127 +1,29 @@
 import React, { useRef, useMemo, useEffect } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import gsap from 'gsap'
-import { detectGpuTier, getAdaptiveConfig } from '../utils/adaptiveQuality.js'
 
 /**
  * ============================================================================
- * DANIAL® — Panel 1: Liquid Chrome Waves (Home Background)
+ * DANIAL® — Panel 1: Silky Obsidian Ribbon Waves & Ember Motes (Home Background)
  * ============================================================================
- * 
- * VISUAL CONCEPT:
- * A luxurious, undulating sea of obsidian black and electric violet liquid chrome.
- * Highlights glisten with iridescent lavender and silvery reflections, evoking
- * molten metal flowing through a dark, high-end digital art studio.
- * 
- * SHADER ARCHITECTURE:
- * 1. Vertex Shader (waveVertexShader):
- *    - 2D Simplex Noise creates organic multi-layered wave elevations.
- *    - Interactive Gaussian mouse/pointer ripple causes smooth localized displacement.
- *    - Analytical normal approximation computes dynamic surface normals for accurate
- *      lighting reflections without expensive geometry recalculations.
- * 
- * 2. Fragment Shader (waveFragmentShader):
- *    - Multi-stop color blending: Obsidian (#08070D) -> Deep Violet (#2E1065) ->
- *      Electric Purple (#8B5CF6) -> Lavender (#A78BFA) -> Chrome White (#FFFFFF).
- *    - Fresnel reflection equation creates gleaming specular highlights on wave crests.
- * 
- * GPU PERFORMANCE OPTIMIZATIONS:
- * - When `opacity <= 0.005`, the mesh is marked `visible = false` and frame loop
- *   uniform calculations are immediately bypassed.
- * - Single plane geometry allocation (96x96 subdivision for optimal vertex shader throughput) with responsive viewport dimension scaling.
- * 
- * @param {Object} props
- * @param {number} props.opacity - Current interpolated opacity [0.0 - 1.0] from BackgroundManager
- * @param {boolean} props.reducedMotion - Accessibility flag to dampen animation speeds
+ *
+ * VISUAL CONCEPT (Design 4 Reference Match):
+ * - Deep calm obsidian velvet space (#07080E)
+ * - Sweeping translucent dark-silk liquid ribbon waves with fine parallel
+ *   smoked-glass contour strands flowing diagonally across the viewport
+ * - Subtle interactive mouse displacement & parallax shimmer
+ * - Delicate floating Sunset Coral (#FF884B) & Electric Violet (#A855F7) bokeh embers
  */
 
-// Custom GLSL Shaders for Liquid Chrome Waves (Matching Panel 1 Reference)
-const waveVertexShader = `
-  uniform float uTime;
-  uniform vec2 uMouse;
-  uniform float uMouseStrength;
-  uniform float uReducedMotion;
-
+const silkVertexShader = `
   varying vec2 vUv;
-  varying float vElevation;
-  varying vec3 vNormal;
-  varying vec3 vWorldPosition;
-  varying vec3 vEyeVector;
-
-  // 2D Simplex Noise for organic fluid ribbons
-  vec3 permute(vec3 x) { return mod(((x*34.0)+1.0)*x, 289.0); }
-
-  float snoise(vec2 v){
-    const vec4 C = vec4(0.211324865405187, 0.366025403784439,
-             -0.577350269189626, 0.024390243902439);
-    vec2 i  = floor(v + dot(v, C.yy) );
-    vec2 x0 = v -   i + dot(i, C.xx);
-    vec2 i1;
-    i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
-    vec4 x12 = x0.xyxy + C.xxzz;
-    x12.xy -= i1;
-    i = mod(i, 289.0);
-    vec3 p = permute( permute( i.y + vec3(0.0, i1.y, 1.0 ))
-    + i.x + vec3(0.0, i1.x, 1.0 ));
-    vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy),
-      dot(x12.zw,x12.zw)), 0.0);
-    m = m*m;
-    m = m*m;
-    vec3 x = 2.0 * fract(p * C.www) - 1.0;
-    vec3 h = abs(x) - 0.5;
-    vec3 ox = floor(x + 0.5);
-    vec3 a0 = x - ox;
-    m *= 1.79284291400159 - 0.85373472095314 * ( a0*a0 + h*h );
-    vec3 g;
-    g.x  = a0.x  * x0.x  + h.x  * x0.y;
-    g.yz = a0.yz * x12.xz + h.yz * x12.yw;
-    return 130.0 * dot(m, g);
-  }
-
   void main() {
     vUv = uv;
-    vec3 pos = position;
-
-    // Freeze animation to an elegant static metallic landscape when reduced motion is preferred
-    float time = uReducedMotion > 0.5 ? 1.6 : (uTime * 0.40);
-
-    // Dramatic rolling metallic ribbon waves
-    float wave1 = sin(pos.x * 0.75 + time * 1.1) * cos(pos.y * 0.6 + time * 0.85) * 0.48;
-    float wave2 = sin(pos.x * 1.3 - time * 0.75 + pos.y * 1.1) * 0.28;
-    float wave3 = cos(pos.y * 1.8 + pos.x * 0.85 + time * 0.6) * 0.16;
-
-    // Multi-frequency organic liquid turbulence: primary organic fold + fast harmonic ripple
-    float noise1 = snoise(pos.xy * 0.55 + vec2(time * 0.2, -time * 0.15)) * 0.38;
-    float noise2 = sin(pos.x * 2.1 - time * 0.75) * cos(pos.y * 1.9 + time * 0.6) * 0.12;
-
-    // Mouse pointer reactive liquid displacement (disabled when reduced motion active or mouse idle)
-    float mouseRipple = 0.0;
-    if (uReducedMotion < 0.5 && uMouseStrength > 0.02) {
-      float mouseDist = length(pos.xy - uMouse);
-      mouseRipple = sin(mouseDist * 5.5 - time * 4.5) * exp(-mouseDist * 1.2) * uMouseStrength * 0.65;
-    }
-
-    float elevation = (wave1 + wave2 + wave3 + noise1 + noise2 + mouseRipple) * 1.15;
-    pos.z += elevation;
-
-    vElevation = elevation;
-
-    // Analytical-like normal perturbation: reuse noise1 to eliminate expensive 3rd snoise evaluation!
-    vec3 transformedNormal = normal;
-    transformedNormal.x -= (cos(pos.x * 0.75 + time * 1.1) * 0.35 + noise1 * 0.45);
-    transformedNormal.y -= (sin(pos.y * 0.6 + time * 0.85) * 0.35);
-    vNormal = normalize(normalMatrix * transformedNormal);
-
-    vec4 worldPos = modelMatrix * vec4(pos, 1.0);
-    vWorldPosition = worldPos.xyz;
-    vEyeVector = normalize(cameraPosition - worldPos.xyz);
-
-    gl_Position = projectionMatrix * viewMatrix * worldPos;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   }
 `
 
-const waveFragmentShader = `
+const silkFragmentShader = `
   precision highp float;
 
   uniform float uTime;
@@ -129,211 +31,296 @@ const waveFragmentShader = `
   uniform float uMouseStrength;
   uniform float uGlobalOpacity;
   uniform float uReducedMotion;
-  uniform vec3 uColorObsidian;
-  uniform vec3 uColorDeepViolet;
-  uniform vec3 uColorElectricPurple;
-  uniform vec3 uColorLavender;
-  uniform vec3 uColorChrome;
+  uniform vec2 uResolution;
 
   varying vec2 vUv;
-  varying float vElevation;
-  varying vec3 vNormal;
-  varying vec3 vWorldPosition;
-  varying vec3 vEyeVector;
+
+  // Smooth value noise for organic silk flow
+  float hash(vec2 p) {
+    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+  }
+
+  float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float a = hash(i);
+    float b = hash(i + vec2(1.0, 0.0));
+    float c = hash(i + vec2(0.0, 1.0));
+    float d = hash(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+  }
+
+  // Renders one translucent dark-silk wave ribbon with fine parallel contour strands
+  vec3 renderSilkRibbon(vec2 uv, float t, float baseY, float amp, float freq, float phase, float width, vec3 tintColor) {
+    // Organic sweeping wave curve
+    float wave = baseY
+      + sin(uv.x * freq + t * 0.45 + phase) * amp
+      + cos(uv.x * (freq * 0.55) - t * 0.30 + phase * 1.3) * (amp * 0.55)
+      + (noise(vec2(uv.x * 2.2 + t * 0.12, phase)) - 0.5) * (amp * 0.5);
+
+    // Subtle mouse ripple interaction
+    if (uReducedMotion < 0.5 && uMouseStrength > 0.01) {
+      float mDist = length(uv - (uMouse * 0.5 + 0.5));
+      wave += sin(mDist * 9.0 - t * 3.0) * exp(-mDist * 3.8) * 0.035 * uMouseStrength;
+    }
+
+    float dist = uv.y - wave;
+    float absDist = abs(dist);
+
+    // Soft translucent smoked-glass body of the ribbon
+    float body = exp(-pow(absDist / width, 1.65)) * 0.26;
+
+    // Fine silky parallel contour strands inside the ribbon
+    float strandFreq = 95.0 / max(width * 5.0, 0.4);
+    float strands = pow(0.5 + 0.5 * sin(dist * strandFreq + sin(uv.x * 4.0 + t * 0.4) * 1.4), 5.0);
+    float strandMask = exp(-pow(absDist / (width * 0.85), 1.8));
+    float silkLines = strands * strandMask * 0.24;
+
+    // Delicate luminous rim along upper/lower crest edge
+    float edgeHighlight = exp(-pow((absDist - width * 0.38) / (width * 0.18), 2.0)) * 0.14;
+
+    return tintColor * (body + silkLines + edgeHighlight);
+  }
 
   void main() {
-    // Early exit if completely transparent
     if (uGlobalOpacity <= 0.002) {
       discard;
     }
 
-    // Normalizing elevation across smooth gradient thresholds
-    float factor = clamp((vElevation + 0.45) * 0.75, 0.0, 1.0);
+    vec2 uv = vUv;
+    float t = uReducedMotion > 0.5 ? 2.4 : uTime * 0.55;
 
-    // Deep Obsidian Base Troughs (#030208 -> #2E1065)
-    vec3 color = mix(uColorObsidian, uColorDeepViolet, smoothstep(0.05, 0.45, factor));
-    // Mid Slopes: Electric Purple (#8B5CF6)
-    color = mix(color, uColorElectricPurple, smoothstep(0.4, 0.75, factor));
-    // Crests: Luminous Lavender (#A78BFA)
-    color = mix(color, uColorLavender, smoothstep(0.7, 0.98, factor));
+    // Deep obsidian velvet base (#07080F)
+    vec3 bg = vec3(0.027, 0.031, 0.059);
 
-    // Liquid Chrome Metallic Specular (Dual Specular for high gloss)
-    vec3 normal = normalize(vNormal);
-    vec3 viewDir = vEyeVector;
+    // Subtle diagonal dark slate-indigo gradient depth
+    bg += vec3(0.014, 0.018, 0.036) * smoothstep(0.0, 1.0, uv.x * 0.6 + (1.0 - uv.y) * 0.4);
 
-    // Fast Fresnel reflection: (1.0 - dot)^3 approximation
-    float ndotv = max(dot(viewDir, normal), 0.0);
-    float f = 1.0 - ndotv;
-    float fresnel = f * f * f;
+    // Palette for translucent dark-silk ribbons (smoked titanium / cool slate / whisper violet)
+    vec3 slateSilk  = vec3(0.28, 0.33, 0.48);
+    vec3 silverSilk = vec3(0.42, 0.47, 0.62);
+    vec3 violetSilk = vec3(0.36, 0.30, 0.54);
 
-    // Key Specular Highlight (Crisp metallic sheen via pre-normalized light direction: 48th power)
-    const vec3 lightDir1 = vec3(0.52183, 0.68239, 0.60211);
-    vec3 halfVec1 = normalize(lightDir1 + viewDir);
-    float ndoth1 = max(dot(normal, halfVec1), 0.0);
-    float s1_2 = ndoth1 * ndoth1;
-    float s1_4 = s1_2 * s1_2;
-    float s1_8 = s1_4 * s1_4;
-    float s1_16 = s1_8 * s1_8;
-    float s1_32 = s1_16 * s1_16;
-    float spec1 = s1_32 * s1_16 * 0.85;
+    vec3 waves = vec3(0.0);
 
-    // Secondary Specular Highlight (Soft violet rim light via pre-normalized light direction: 24th power)
-    const vec3 lightDir2 = vec3(-0.66952, -0.47823, 0.57387);
-    vec3 halfVec2 = normalize(lightDir2 + viewDir);
-    float ndoth2 = max(dot(normal, halfVec2), 0.0);
-    float s2_2 = ndoth2 * ndoth2;
-    float s2_4 = s2_2 * s2_2;
-    float s2_8 = s2_4 * s2_4;
-    float s2_16 = s2_8 * s2_8;
-    float spec2 = s2_16 * s2_8 * 0.40;
+    // Primary sweeping ribbon across middle-left to upper-right (matching reference flow)
+    waves += renderSilkRibbon(uv, t, 0.34 + uv.x * 0.18, 0.095, 3.2, 0.4, 0.145, slateSilk);
 
-    // Glowing chrome ribbons along wave crests: fast cubic power
-    float ribStep = smoothstep(0.55, 0.95, factor);
-    float ribbon = ribStep * ribStep * ribStep * 0.6;
+    // Secondary intersecting ribbon flowing gently underneath
+    waves += renderSilkRibbon(uv, t * 0.88, 0.22 + uv.x * 0.22, 0.085, 2.7, 2.1, 0.13, silverSilk);
 
-    // Blend glossy chrome highlights
-    color += uColorChrome * (spec1 + ribbon);
-    color += uColorLavender * (spec2 + fresnel * 0.45);
+    // Subtle upper-right atmospheric silk fold behind AI Agent Card
+    waves += renderSilkRibbon(uv, t * 0.72, 0.46 + uv.x * 0.14, 0.070, 3.8, 4.2, 0.115, violetSilk) * 0.75;
 
-    // Subtle traveling energy pulse (paused when reduced motion active)
-    float beamTime = uReducedMotion > 0.5 ? 0.0 : (uTime * 0.65);
-    float beamWave = sin(vUv.x * 3.5 + vUv.y * 2.5 - beamTime) * 0.5 + 0.5;
-    float b2 = beamWave * beamWave;
-    float energyBeam = b2 * b2 * beamWave * 0.35;
-    color += uColorElectricPurple * energyBeam;
+    vec3 color = bg + waves;
 
-    // Interactive mouse aura (only when mouse is active)
-    if (uReducedMotion < 0.5 && uMouseStrength > 0.02) {
-      float mouseDist = length(vUv * 2.0 - 1.0 - uMouse * 0.35);
-      float mouseAura = exp(-mouseDist * 2.2) * 0.3 * uMouseStrength;
-      color += uColorLavender * mouseAura;
-    }
+    // Subtle ambient coral/violet atmospheric glow behind right-side AI card zone
+    float cardGlowCoral = exp(-pow(length((uv - vec2(0.58, 0.42)) * vec2(1.4, 1.8)), 2.0) * 3.8) * 0.055;
+    float cardGlowViolet = exp(-pow(length((uv - vec2(0.80, 0.48)) * vec2(1.4, 1.6)), 2.0) * 3.5) * 0.075;
+    color += vec3(1.0, 0.38, 0.32) * cardGlowCoral;
+    color += vec3(0.66, 0.33, 0.97) * cardGlowViolet;
 
-    // Contrast Shield for Typography: Gentle dampening on left zone
-    float textProtection = smoothstep(0.0, 0.75, vUv.x);
-    color = mix(uColorObsidian, color, 0.42 + textProtection * 0.58);
-
-    // Peripheral vignette blending into deep obsidian space (fast squared distance falloff)
-    vec2 uvCentered = vUv - 0.5;
-    float uvDistSq = dot(uvCentered, uvCentered);
-    float edgeVignette = smoothstep(0.65, 0.05, uvDistSq * 1.6);
-    color = mix(uColorObsidian, color, clamp(edgeVignette + 0.15, 0.0, 1.0));
-
-    // Dark luxury grade
-    color = mix(color, uColorObsidian, 0.18);
+    // Gentle vignette around edges for high-contrast editorial focus
+    vec2 centered = uv - 0.5;
+    float vig = smoothstep(0.95, 0.15, dot(centered, centered) * 1.45);
+    color = mix(vec3(0.022, 0.025, 0.045), color, clamp(vig + 0.22, 0.0, 1.0));
 
     gl_FragColor = vec4(color, uGlobalOpacity);
   }
 `
 
+const emberVertexShader = `
+  uniform float uTime;
+  uniform float uReducedMotion;
+  attribute float aScale;
+  attribute float aSpeed;
+  attribute float aPhase;
+  attribute vec3 aColor;
+  varying vec3 vColor;
+  varying float vAlpha;
+
+  void main() {
+    vColor = aColor;
+    vec3 pos = position;
+
+    float t = uReducedMotion > 0.5 ? 0.0 : uTime * aSpeed;
+    pos.y += sin(t + aPhase) * 0.18;
+    pos.x += cos(t * 0.7 + aPhase) * 0.12;
+
+    vAlpha = 0.45 + 0.45 * sin(t * 1.4 + aPhase * 2.0);
+
+    vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+    gl_PointSize = aScale * (240.0 / -mvPosition.z);
+    gl_Position = projectionMatrix * mvPosition;
+  }
+`
+
+const emberFragmentShader = `
+  precision highp float;
+  uniform float uGlobalOpacity;
+  varying vec3 vColor;
+  varying float vAlpha;
+
+  void main() {
+    if (uGlobalOpacity <= 0.002) discard;
+    float d = length(gl_PointCoord - vec2(0.5));
+    if (d > 0.5) discard;
+    float glow = pow(1.0 - d * 2.0, 2.6);
+    gl_FragColor = vec4(vColor, glow * vAlpha * uGlobalOpacity * 0.85);
+  }
+`
+
 export default function HomeBackground({ opacity = 1, reducedMotion = false }) {
-  const meshRef = useRef()
-  const { viewport } = useThree()
+  const groupRef = useRef()
+  const { viewport, size } = useThree()
 
   const targetMouse = useRef({ x: 0, y: 0 })
   const smoothedMouse = useRef({ x: 0, y: 0 })
   const mouseStrength = useRef(0)
 
-  const uniforms = useMemo(
+  const silkUniforms = useMemo(
     () => ({
       uTime: { value: 0 },
       uMouse: { value: new THREE.Vector2(0, 0) },
       uMouseStrength: { value: 0 },
       uReducedMotion: { value: reducedMotion ? 1.0 : 0.0 },
       uGlobalOpacity: { value: opacity },
-      uColorObsidian: { value: new THREE.Color('#090A10') },
-      uColorDeepViolet: { value: new THREE.Color('#151826') },
-      uColorElectricPurple: { value: new THREE.Color('#A855F7') },
-      uColorLavender: { value: new THREE.Color('#FF5757') },
-      uColorChrome: { value: new THREE.Color('#FF884B') },
+      uResolution: { value: new THREE.Vector2(size.width, size.height) },
     }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [reducedMotion]
   )
 
+  const emberUniforms = useMemo(
+    () => ({
+      uTime: { value: 0 },
+      uReducedMotion: { value: reducedMotion ? 1.0 : 0.0 },
+      uGlobalOpacity: { value: opacity },
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [reducedMotion]
+  )
+
+  // Curated subtle floating coral/orange & violet ember motes matching the reference
+  const emberGeometry = useMemo(() => {
+    const count = 22
+    const positions = new Float32Array(count * 3)
+    const scales = new Float32Array(count)
+    const speeds = new Float32Array(count)
+    const phases = new Float32Array(count)
+    const colors = new Float32Array(count * 3)
+
+    const coral = new THREE.Color('#FF6B4A')
+    const orange = new THREE.Color('#FF9654')
+    const violet = new THREE.Color('#A855F7')
+
+    for (let i = 0; i < count; i++) {
+      // Spread subtly across the viewport
+      positions[i * 3 + 0] = (Math.sin(i * 12.9898) * 0.5) * viewport.width * 0.95
+      positions[i * 3 + 1] = (Math.cos(i * 78.233) * 0.5) * viewport.height * 0.85
+      positions[i * 3 + 2] = -0.5
+
+      scales[i] = 0.22 + (i % 4) * 0.11
+      speeds[i] = 0.25 + (i % 5) * 0.08
+      phases[i] = i * 1.37
+
+      const pick = i % 3 === 0 ? coral : i % 3 === 1 ? orange : violet
+      colors[i * 3 + 0] = pick.r
+      colors[i * 3 + 1] = pick.g
+      colors[i * 3 + 2] = pick.b
+    }
+
+    const geo = new THREE.BufferGeometry()
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+    geo.setAttribute('aScale', new THREE.BufferAttribute(scales, 1))
+    geo.setAttribute('aSpeed', new THREE.BufferAttribute(speeds, 1))
+    geo.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1))
+    geo.setAttribute('aColor', new THREE.BufferAttribute(colors, 3))
+    return geo
+  }, [viewport.width, viewport.height])
+
   useEffect(() => {
-    // If user prefers reduced motion, disable interactive mouse ripple calculations
+    return () => {
+      emberGeometry.dispose()
+    }
+  }, [emberGeometry])
+
+  useEffect(() => {
     if (reducedMotion) return
 
-    let timer
-
+    let timeoutId
     const handlePointerMove = (e) => {
       const x = (e.clientX / window.innerWidth) * 2 - 1
       const y = -(e.clientY / window.innerHeight) * 2 + 1
-      targetMouse.current = { x: x * (viewport.width / 2), y: y * (viewport.height / 2) }
+      targetMouse.current = { x, y }
       mouseStrength.current = 1.0
-
-      clearTimeout(timer)
-      timer = setTimeout(() => {
-        gsap.to(mouseStrength, { current: 0.15, duration: 1.5 })
-      }, 300)
-    }
-
-    const handleTouchMove = (e) => {
-      if (e.touches && e.touches.length > 0) {
-        const touch = e.touches[0]
-        const x = (touch.clientX / window.innerWidth) * 2 - 1
-        const y = -(touch.clientY / window.innerHeight) * 2 + 1
-        targetMouse.current = { x: x * (viewport.width / 2), y: y * (viewport.height / 2) }
-        mouseStrength.current = 0.85
-      }
+      clearTimeout(timeoutId)
+      timeoutId = setTimeout(() => {
+        mouseStrength.current = 0.0
+      }, 600)
     }
 
     window.addEventListener('pointermove', handlePointerMove, { passive: true })
-    window.addEventListener('touchmove', handleTouchMove, { passive: true })
-
     return () => {
       window.removeEventListener('pointermove', handlePointerMove)
-      window.removeEventListener('touchmove', handleTouchMove)
-      clearTimeout(timer)
+      clearTimeout(timeoutId)
     }
-  }, [viewport.width, viewport.height, reducedMotion])
+  }, [reducedMotion])
 
   useFrame((state) => {
-    if (!meshRef.current) return
+    if (!groupRef.current) return
 
-    // Efficiency check: if invisible, halt calculations entirely
     if (opacity <= 0.005) {
-      if (meshRef.current.visible) meshRef.current.visible = false
+      if (groupRef.current.visible) groupRef.current.visible = false
       return
     }
-    if (!meshRef.current.visible) meshRef.current.visible = true
+    if (!groupRef.current.visible) groupRef.current.visible = true
 
-    uniforms.uGlobalOpacity.value = opacity
+    silkUniforms.uGlobalOpacity.value = opacity
+    emberUniforms.uGlobalOpacity.value = opacity
 
-    // When reduced motion is preferred, pause time advancement
     if (!reducedMotion) {
-      uniforms.uTime.value = state.clock.getElapsedTime()
+      const elapsed = state.clock.getElapsedTime()
+      silkUniforms.uTime.value = elapsed
+      emberUniforms.uTime.value = elapsed
+
       smoothedMouse.current.x = THREE.MathUtils.lerp(smoothedMouse.current.x, targetMouse.current.x, 0.05)
       smoothedMouse.current.y = THREE.MathUtils.lerp(smoothedMouse.current.y, targetMouse.current.y, 0.05)
-      uniforms.uMouse.value.set(smoothedMouse.current.x, smoothedMouse.current.y)
-      
-      let nextStr = THREE.MathUtils.lerp(uniforms.uMouseStrength.value, mouseStrength.current, 0.07)
-      if (mouseStrength.current < 0.01 && nextStr < 0.01) {
-        nextStr = 0.0
-      }
-      uniforms.uMouseStrength.value = nextStr
+      silkUniforms.uMouse.value.set(smoothedMouse.current.x, smoothedMouse.current.y)
+      silkUniforms.uMouseStrength.value = THREE.MathUtils.lerp(
+        silkUniforms.uMouseStrength.value,
+        mouseStrength.current,
+        0.05
+      )
     }
   })
 
-  const gpuInfo = useMemo(() => detectGpuTier(), [])
-  const adaptiveConfig = useMemo(() => getAdaptiveConfig(gpuInfo.tier, viewport.width), [gpuInfo.tier, viewport.width])
-
-  const planeWidth = viewport.width * 1.75
-  const planeHeight = viewport.height * 2.1
-  const segX = adaptiveConfig.homeSegX
-  const segY = adaptiveConfig.homeSegY
-
   return (
-    <mesh ref={meshRef} position={[0, -0.45, -1.0]} rotation={[-Math.PI / 3.6, 0, 0]}>
-      <planeGeometry args={[planeWidth, planeHeight, segX, segY]} />
-      <shaderMaterial
-        vertexShader={waveVertexShader}
-        fragmentShader={waveFragmentShader}
-        uniforms={uniforms}
-        transparent={true}
-        depthWrite={false}
-        side={THREE.DoubleSide}
-      />
-    </mesh>
+    <group ref={groupRef}>
+      {/* Full-viewport silky obsidian liquid ribbon shader */}
+      <mesh position={[0, 0, -1.2]}>
+        <planeGeometry args={[viewport.width * 1.15, viewport.height * 1.15, 1, 1]} />
+        <shaderMaterial
+          vertexShader={silkVertexShader}
+          fragmentShader={silkFragmentShader}
+          uniforms={silkUniforms}
+          transparent={true}
+          depthWrite={false}
+        />
+      </mesh>
+
+      {/* Subtle floating Sunset Coral & Electric Violet micro-embers */}
+      <points geometry={emberGeometry}>
+        <shaderMaterial
+          vertexShader={emberVertexShader}
+          fragmentShader={emberFragmentShader}
+          uniforms={emberUniforms}
+          transparent={true}
+          depthWrite={false}
+          blending={THREE.AdditiveBlending}
+        />
+      </points>
+    </group>
   )
 }

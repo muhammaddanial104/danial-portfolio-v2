@@ -77,10 +77,9 @@ export default function Navbar() {
   }, [isOpen])
 
   const navLinks = [
-    { name: 'Home', path: '/' },
+    { name: 'Work', path: '/projects' },
     { name: 'About', path: '/about' },
-    { name: 'Projects', path: '/projects' },
-    { name: 'Skills', path: '/skills' },
+    { name: 'Stack', path: '/skills' },
     { name: 'Journey', path: '/journey' },
     { name: 'Contact', path: '/contact' },
   ]
@@ -89,76 +88,84 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full ${
         scrolled || isOpen
-          ? 'bg-[#090A10]/95 backdrop-blur-xl border-b border-[#232738] py-3 sm:py-4 shadow-glass'
-          : 'bg-transparent py-4 sm:py-6'
+          ? 'bg-[#090A10]/95 backdrop-blur-xl border-b border-white/[0.07] py-3.5 shadow-glass'
+          : 'bg-[#090A10]/65 backdrop-blur-md border-b border-white/[0.05] py-4'
       }`}
     >
-      <nav className="mx-auto flex max-w-[1440px] items-center justify-between px-4 sm:px-6 md:px-12 w-full">
-        {/* Brand Logo */}
+      <nav className="mx-auto flex max-w-[1380px] items-center justify-between px-4 sm:px-6 md:px-12 w-full">
+        {/* Brand Logo (4-Point Glowing Coral Sparkle + DANIAL®) */}
         <Link
           to="/"
-          className="group flex items-center gap-2.5 tracking-tight text-[#F9FAFB] transition-opacity hover:opacity-90 flex-shrink-0 min-h-[44px] min-w-[44px]"
+          className="group flex items-center gap-2.5 tracking-tight text-[#F9FAFB] transition-opacity hover:opacity-90 flex-shrink-0 min-h-[44px]"
           aria-label="DANIAL® Home"
         >
-          <img
-            src="/danial-icon.png"
-            alt="DANIAL® Icon"
-            className="h-8 w-8 sm:h-9 sm:w-9 md:h-9 md:w-9 rounded-xl object-contain shadow-glow-sm transition-transform duration-300 group-hover:scale-105"
-          />
-          <span className="font-editorial text-lg sm:text-xl font-bold tracking-wider text-[#F9FAFB]">
-            DANIAL<span className="text-[#FF5757] font-mono text-xs ml-0.5">®</span>
-          </span>
-          <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[#232738] bg-[#10121C] px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest text-[#FF884B]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#FF5757] animate-pulse" />
-            Studio
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            className="h-6 w-6 flex-shrink-0 drop-shadow-[0_0_10px_rgba(255,87,87,0.6)] transition-transform duration-300 group-hover:scale-110"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z"
+              fill="url(#navSparkleGrad)"
+            />
+            <defs>
+              <linearGradient id="navSparkleGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#FF884B" />
+                <stop offset="1" stopColor="#FF5757" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span className="font-display text-lg sm:text-[19px] font-bold tracking-[0.04em] text-[#F9FAFB]">
+            DANIAL<span className="text-[#9CA3AF] font-normal text-xs align-super ml-0.5">®</span>
           </span>
         </Link>
 
-        {/* Desktop Navigation Links with Active Indicator */}
-        <div className="hidden items-center gap-8 md:flex">
-          <div className="flex items-center gap-6 lg:gap-7 rounded-full border border-[#232738] bg-[#10121C]/80 px-6 py-2.5 backdrop-blur-md">
-            {navLinks.map((link) => {
-              const isActive =
-                link.path === '/'
-                  ? location.pathname === '/'
-                  : location.pathname.startsWith(link.path)
+        {/* Desktop Navigation Links (Clean Minimalist Open Links matching Design 4) */}
+        <div className="hidden items-center gap-8 lg:gap-10 md:flex">
+          {navLinks.map((link) => {
+            const isActive =
+              link.path === '/'
+                ? location.pathname === '/'
+                : location.pathname.startsWith(link.path)
 
-              return (
-                <NavLink
-                  key={link.name}
-                  to={link.path}
-                  className={`relative font-mono text-xs uppercase tracking-widest transition-colors duration-200 py-1 ${
-                    isActive
-                      ? 'text-[#F9FAFB] font-semibold'
-                      : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
-                  }`}
-                >
-                  {link.name}
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeNavIndicator"
-                      className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-[#FF5757] via-[#FF884B] to-[#A855F7] rounded-full shadow-glow-sm"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                </NavLink>
-              )
-            })}
-          </div>
+            return (
+              <NavLink
+                key={link.name}
+                to={link.path}
+                className={`relative font-display text-[13.5px] tracking-wide transition-colors duration-200 py-1 ${
+                  isActive
+                    ? 'text-[#F9FAFB] font-medium'
+                    : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
+                }`}
+              >
+                {link.name}
+                {isActive && (
+                  <motion.span
+                    layoutId="activeNavIndicator"
+                    className="absolute -bottom-1 left-0 right-0 h-[1.5px] bg-gradient-to-r from-[#FF5757] via-[#FF884B] to-[#A855F7] rounded-full"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                )}
+              </NavLink>
+            )
+          })}
         </div>
 
-        {/* CTA Button & Mobile Toggle */}
+        {/* CTA Button ("Get in Touch" with Coral-to-Violet Gradient Border Pill) & Mobile Toggle */}
         <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-          <MagneticButton
-            href="/contact"
-            className="group hidden sm:flex items-center gap-2 rounded-full px-4 sm:px-5 py-2 font-mono text-xs uppercase tracking-wider btn-secondary"
+          <Link
+            to="/contact"
+            className="hidden sm:inline-flex rounded-full p-[1px] transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,87,87,0.3)]"
+            style={{
+              background:
+                'linear-gradient(135deg, rgba(168, 85, 247, 0.75) 0%, rgba(255, 87, 87, 0.75) 55%, rgba(255, 136, 75, 0.85) 100%)',
+            }}
           >
-            <span>Let's Connect</span>
-            <ArrowUpRight
-              size={14}
-              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </MagneticButton>
+            <span className="inline-flex items-center justify-center rounded-full bg-[#111320] hover:bg-[#171A2B] px-5 py-2 text-[13px] font-medium text-[#F9FAFB] transition-colors">
+              Get in Touch
+            </span>
+          </Link>
 
           {/* Mobile Menu Toggle Button (Accessible 44x44px minimum target) */}
           <button

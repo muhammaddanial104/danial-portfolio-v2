@@ -374,33 +374,85 @@ export default function DanialAIChatbot() {
           )}
         </AnimatePresence>
 
-        {/* Main Floating Bubble */}
+        {/* Main Floating Bubble — Bespoke Neural Prism AI Emblem */}
         <motion.button
           type="button"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+          whileHover={{ scale: 1.07 }}
+          whileTap={{ scale: 0.94 }}
           onClick={() => setIsOpen(!isOpen)}
-          className={`relative p-3 sm:p-3.5 rounded-full shadow-glow-sm transition-all duration-300 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#FF5757] ${
-            isOpen
-              ? 'bg-[#151826] text-[#FF884B] border border-[#232738]'
-              : 'bg-gradient-to-r from-[#FF5757] via-[#FF884B] to-[#A855F7] text-white shadow-[0_0_20px_rgba(255,87,87,0.4)] hover:brightness-110'
-          }`}
+          className="group relative rounded-full p-[1.5px] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#FF5757]"
+          style={{
+            background: isOpen
+              ? 'linear-gradient(135deg, #232738 0%, #343A52 100%)'
+              : 'linear-gradient(135deg, #FF884B 0%, #FF5757 45%, #A855F7 100%)',
+            boxShadow: isOpen
+              ? '0 8px 24px rgba(0,0,0,0.5)'
+              : '0 0 26px rgba(255, 87, 87, 0.35), 0 0 42px rgba(168, 85, 247, 0.25)',
+          }}
           aria-label={isOpen ? 'Close Danial AI Chat' : 'Open Danial AI Chat'}
           aria-expanded={isOpen}
         >
-          {isOpen ? (
-            <Minimize2 className="w-5 h-5 sm:w-6 sm:h-6 text-[#FF884B]" />
-          ) : (
-            <>
-              <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />
-              {hasUnread && (
-                <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF5757] opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#FF5757] border-2 border-[#090A10]"></span>
-                </span>
-              )}
-            </>
-          )}
+          <span className="relative flex h-12 w-12 sm:h-13 sm:w-13 items-center justify-center rounded-full bg-[#0D101B] transition-colors duration-300 group-hover:bg-[#131728]">
+            {isOpen ? (
+              <Minimize2 className="w-5 h-5 text-[#FF884B]" />
+            ) : (
+              <>
+                {/* Custom Geometric Neural Prism AI Logo */}
+                <svg
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  className="w-6 h-6 sm:w-7 sm:h-7 transition-transform duration-500 group-hover:rotate-12"
+                  aria-hidden="true"
+                >
+                  {/* Outer Hexagonal Neural Ring */}
+                  <path
+                    d="M16 3L27 9.5V22.5L16 29L5 22.5V9.5L16 3Z"
+                    stroke="url(#danialAiRing)"
+                    strokeWidth="1.5"
+                    strokeOpacity="0.85"
+                  />
+                  {/* Inner Orbital Arc */}
+                  <circle
+                    cx="16"
+                    cy="16"
+                    r="8.5"
+                    stroke="url(#danialAiCore)"
+                    strokeWidth="0.9"
+                    strokeDasharray="3 3"
+                    strokeOpacity="0.65"
+                  />
+                  {/* Center 4-Point AI Spark Core */}
+                  <path
+                    d="M16 9L17.9 14.1L23 16L17.9 17.9L16 23L14.1 17.9L9 16L14.1 14.1L16 9Z"
+                    fill="url(#danialAiCore)"
+                  />
+                  {/* Micro Neural Nodes */}
+                  <circle cx="16" cy="3" r="1.6" fill="#FF884B" />
+                  <circle cx="27" cy="22.5" r="1.5" fill="#A855F7" />
+                  <circle cx="5" cy="22.5" r="1.5" fill="#FF5757" />
+                  <defs>
+                    <linearGradient id="danialAiRing" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse">
+                      <stop stopColor="#FF884B" />
+                      <stop offset="0.5" stopColor="#FF5757" />
+                      <stop offset="1" stopColor="#A855F7" />
+                    </linearGradient>
+                    <linearGradient id="danialAiCore" x1="9" y1="9" x2="23" y2="23" gradientUnits="userSpaceOnUse">
+                      <stop stopColor="#FFF5F0" />
+                      <stop offset="0.45" stopColor="#FF884B" />
+                      <stop offset="1" stopColor="#FF5757" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+
+                {hasUnread && (
+                  <span className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-400 border-2 border-[#090A10]"></span>
+                  </span>
+                )}
+              </>
+            )}
+          </span>
         </motion.button>
       </div>
 
@@ -421,10 +473,30 @@ export default function DanialAIChatbot() {
             <div className="px-4 py-3 border-b border-[#232738] bg-[#10121C] flex items-center justify-between flex-shrink-0">
               <div className="flex items-center gap-2.5">
                 <div className="relative">
-                  <div className="w-9 h-9 rounded-full bg-[#1C2033] border border-[#232738] flex items-center justify-center text-[#FF5757] font-editorial font-bold shadow-glow-sm text-sm">
-                    D®
+                  <div className="w-9 h-9 rounded-xl bg-[#151826] border border-[#FF5757]/30 flex items-center justify-center shadow-[0_0_14px_rgba(255,87,87,0.2)]">
+                    <svg viewBox="0 0 32 32" fill="none" className="w-5 h-5" aria-hidden="true">
+                      <path
+                        d="M16 3L27 9.5V22.5L16 29L5 22.5V9.5L16 3Z"
+                        stroke="url(#hdrAiRing)"
+                        strokeWidth="1.6"
+                      />
+                      <path
+                        d="M16 9.5L17.8 14.2L22.5 16L17.8 17.8L16 22.5L14.2 17.8L9.5 16L14.2 14.2L16 9.5Z"
+                        fill="url(#hdrAiCore)"
+                      />
+                      <defs>
+                        <linearGradient id="hdrAiRing" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse">
+                          <stop stopColor="#FF884B" />
+                          <stop offset="1" stopColor="#A855F7" />
+                        </linearGradient>
+                        <linearGradient id="hdrAiCore" x1="9.5" y1="9.5" x2="22.5" y2="22.5" gradientUnits="userSpaceOnUse">
+                          <stop stopColor="#FF884B" />
+                          <stop offset="1" stopColor="#FF5757" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
                   </div>
-                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#10121C]" title="Online"></span>
+                  <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#10121C]" title="Online"></span>
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
